@@ -777,7 +777,7 @@ Wir haben das getestet: Ein absichtlicher Versuch, Testdaten per `fetch`, Bild-P
 
 ## Was beim Aufruf trotzdem übertragen wird
 
-Wie bei jeder Website erfährt der Hosting-Dienst GitHub (GitHub Pages) beim **Aufruf der Seite** technische Verbindungsdaten wie IP-Adresse, Zeitpunkt und Browser-Kennung. Das betrifft das Laden der Seite, **nicht** die Dateien, die Sie anschließend öffnen. Es gibt keine Analyse- oder Tracking-Werkzeuge.
+Wie bei jeder Website erfährt der Hosting-Dienst GitHub (GitHub Pages) beim **Aufruf der Seite** technische Verbindungsdaten wie IP-Adresse, Zeitpunkt und Browser-Kennung. Das betrifft das Laden der Seite, **nicht** die Dateien, die Sie anschließend öffnen. Es gibt keine Analyse- oder Tracking-Werkzeuge. Einzelheiten zu Hosting, Rechtsgrundlage und Ihren Rechten stehen in der [Datenschutzerklärung](https://freimoser.github.io/gdt-viewer/datenschutz.html).
 
 ## Selbst prüfen in drei Minuten
 

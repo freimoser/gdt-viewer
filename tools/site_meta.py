@@ -30,6 +30,14 @@ PAGES = {
         "og_title": "GDT Viewer – GDT-Dateien online lesen & erzeugen",
         "og_description": "Gerätedatentransfer im Browser: Dateien anzeigen, Felder deuten, Testdaten für GDT 2.1 und 3.x erzeugen – ohne Upload auf einen Server.",
     },
+    "datenschutz.html": {
+        "path": "datenschutz.html",
+        "type": "website",
+        "title": "Datenschutz – GDT Viewer",
+        "description": "Datenschutz beim GDT Viewer: Dateien bleiben im Browser, keine Cookies, kein Tracking, Hosting über GitHub Pages.",
+        "og_title": "Datenschutz – GDT Viewer",
+        "og_description": "Datenschutz beim GDT Viewer: Dateien bleiben im Browser, keine Cookies, kein Tracking, Hosting über GitHub Pages.",
+    },
     "wissen/index.html": {
         "path": "wissen/",
         "type": "website",
@@ -108,6 +116,7 @@ PAGES = {
 # FAQPage / HowTo blocks stay hand-written in the pages next to the content they describe.
 LD = {
     "index.html": {"schema": "WebPage", "published": "2026-07-18", "modified": "2026-11-29", "app": True},
+    "datenschutz.html": {"schema": "WebPage", "crumb": "Datenschutz", "published": "2026-11-06", "modified": "2026-11-06"},
     "wissen/index.html": {"schema": "CollectionPage", "crumb": "Wissen", "published": "2026-07-20", "modified": "2026-11-29"},
     "wissen/was-ist-gdt.html": {"schema": "Article", "crumb": "Was ist GDT?", "published": "2026-07-20", "modified": "2026-11-05",
                                 "headline": "Was ist GDT? Gerätedatentransfer erklärt"},
@@ -173,7 +182,7 @@ APP = {
     "publisher": {"@id": ORG["@id"]},
 }
 # Hand-written blocks of these types are replaced by the generated graph
-LD_REPLACED = {"WebApplication", "SoftwareApplication", "WebSite", "CollectionPage", "WebPage", "Article"}
+LD_REPLACED = {"WebApplication", "SoftwareApplication", "WebSite", "CollectionPage", "WebPage", "Article", "BreadcrumbList"}
 
 
 def ld_graph(rel, cfg):
@@ -196,7 +205,7 @@ def ld_graph(rel, cfg):
     graph = [ORG, WEBSITE, page]
     if "crumb" in ld:
         crumbs = [("GDT Viewer", BASE)]
-        if rel != "wissen/index.html":
+        if rel.startswith("wissen/") and rel != "wissen/index.html":
             crumbs.append(("Wissen", BASE + "wissen/"))
         crumbs.append((ld["crumb"], url))
         page["breadcrumb"] = {"@id": url + "#breadcrumb"}
