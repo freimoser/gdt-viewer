@@ -29,6 +29,7 @@ const generateBtn = $("generateBtn");
 const downloadGenBtn = $("downloadGenBtn");
 const formatHint = $("formatHint");
 const statusEl = $("status");
+const moreRowsBtn = $("moreRowsBtn");
 
 let lastRecords = [];
 let lastRaw = "";
@@ -116,6 +117,11 @@ function buildSummary(records) {
 }
 
 const LEVEL_TEXT = { error: "Fehler", warning: "Warnung", info: "Hinweis" };
+// Real GDT files have a few dozen lines; these caps keep the page responsive for huge files
+const MAX_ISSUES_SHOWN = 100;
+const MAX_ROWS_SHOWN = 1000;
+let pendingRows = [];
+let rowRenderer = null;
 
 function renderValidation(result) {
   const counts = { error: 0, warning: 0, info: 0 };
@@ -135,14 +141,16 @@ function renderValidation(result) {
 
   validation.dataset.state = state;
   validationTitle.textContent = title;
-  validationList.innerHTML = result.issues
+  const shown = result.issues.slice(0, MAX_ISSUES_SHOWN);
+  const more = result.issues.length - shown.length;
+  validationList.innerHTML = shown
     .map((i) => {
       const where = i.line
         ? `<a href="#zeile-${i.line}" data-line="${i.line}">Zeile ${i.line}${i.field ? ` · ${escapeHtml(i.field)}` : ""}</a>`
         : "Datei";
       return `<li class="issue issue-${i.level}"><span class="issue-level">${LEVEL_TEXT[i.level]}</span><span class="issue-where">${where}</span><span class="issue-text">${escapeHtml(i.message)}</span></li>`;
     })
-    .join("");
+    .join("") + (more > 0 ? `<li class="issue issue-more">… und ${more.toLocaleString("de-DE")} weitere Befunde. Die ersten zeigen meist die Ursache.</li>` : "");
   validationList.hidden = result.issues.length === 0;
   validation.classList.remove("hidden");
   return counts;
@@ -179,8 +187,7 @@ function render(parsed, rawContent, fileMeta, decoded) {
     )
     .join("");
 
-  tableBody.innerHTML = records
-    .map((r) => {
+  rowRenderer = (r) => {
       const level = worst.get(r.line);
       const mark = level ? ` <span class="row-flag row-flag-${level}" title="${LEVEL_TEXT[level]}">${LEVEL_TEXT[level]}</span>` : "";
       return `
@@ -190,8 +197,11 @@ function render(parsed, rawContent, fileMeta, decoded) {
         <td class="col-label">${escapeHtml(r.label)}</td>
         <td class="col-value">${escapeHtml(r.content)}</td>
       </tr>`;
-    })
-    .join("");
+  };
+  tableBody.innerHTML = records.slice(0, MAX_ROWS_SHOWN).map(rowRenderer).join("");
+  pendingRows = records.slice(MAX_ROWS_SHOWN);
+  moreRowsBtn.hidden = pendingRows.length === 0;
+  moreRowsBtn.textContent = `Alle ${records.length.toLocaleString("de-DE")} Zeilen anzeigen`;
 
   rawText.textContent = rawContent;
 
@@ -217,11 +227,20 @@ function downloadBytes(filename, bytes) {
 
 function initFormatSelect() {
   if (!formatSelect || typeof listGdtFormats !== "function") return;
-  for (const fmt of listGdtFormats()) {
-    const opt = document.createElement("option");
-    opt.value = fmt.id;
-    opt.textContent = fmt.label;
-    formatSelect.appendChild(opt);
+  const groups = [
+    ["Normgerecht", (f) => !f.deviation],
+    ["Abweichungen für Robustheitstests", (f) => f.deviation],
+  ];
+  for (const [label, test] of groups) {
+    const group = document.createElement("optgroup");
+    group.label = label;
+    for (const fmt of listGdtFormats().filter(test)) {
+      const opt = document.createElement("option");
+      opt.value = fmt.id;
+      opt.textContent = fmt.label;
+      group.appendChild(opt);
+    }
+    formatSelect.appendChild(group);
   }
   updateFormatHint();
 }
@@ -231,7 +250,7 @@ function updateFormatHint() {
   const id = formatSelect?.value;
   if (!id || id === "random") {
     formatHint.textContent =
-      "Wählt zufällig eines der Formate und eine Satzart (6301 / 6302 / 6310).";
+      "Wählt zufällig ein normgerechtes Format und eine Satzart (6301 / 6302 / 6310).";
     return;
   }
   const fmt = GDT_FORMATS[id];
@@ -278,7 +297,11 @@ function showBytes(bytes, name) {
   const decoded = GdtCore.decode(bytes);
   const parsed = GdtCore.parse(decoded.text, decoded.charset);
   if (!parsed.records.length) {
-    showError("Keine GDT-Felder erkannt. Ist die Datei leer oder im falschen Format?");
+    showError(`„${name}“ ist leer – es wurden keine Zeilen gefunden.`);
+    return false;
+  }
+  if (!GdtCore.looksLikeGdt(parsed, bytes)) {
+    showError(`„${name}“ sieht nicht nach einer GDT-Datei aus: Es wurden kaum bekannte GDT-Feldkennungen gefunden. GDT-Zeilen beginnen mit 3 Ziffern Länge und 4 Ziffern Feldkennung, z. B. 0193101Mustermann.`);
     return false;
   }
   lastBytes = bytes;
@@ -322,6 +345,8 @@ function reset() {
   tableBody.innerHTML = "";
   summary.innerHTML = "";
   validationList.innerHTML = "";
+  pendingRows = [];
+  moreRowsBtn.hidden = true;
   rawText.textContent = "";
   toolbar.classList.add("hidden");
   summary.classList.add("hidden");
@@ -375,11 +400,18 @@ dropzone.addEventListener("drop", (e) => {
   if (file) handleFile(file);
 });
 
+moreRowsBtn.addEventListener("click", () => {
+  tableBody.insertAdjacentHTML("beforeend", pendingRows.map(rowRenderer).join(""));
+  pendingRows = [];
+  moreRowsBtn.hidden = true;
+});
+
 // Issue links jump to the table row and give it focus for keyboard and screen reader users
 validationList.addEventListener("click", (e) => {
   const link = e.target.closest("a[data-line]");
   if (!link) return;
   e.preventDefault();
+  if (!$(`zeile-${link.dataset.line}`) && pendingRows.length) moreRowsBtn.click();
   const row = $(`zeile-${link.dataset.line}`);
   if (!row) return;
   row.tabIndex = -1;

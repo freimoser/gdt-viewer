@@ -164,6 +164,18 @@
     return { mode, records };
   }
 
+  /**
+   * Plausibility check before showing a table: binary files (NUL bytes) and text without
+   * GDT field codes are rejected instead of being shown as rows of garbage.
+   */
+  function looksLikeGdt(parsed, bytes) {
+    if (bytes && bytes.includes(0)) return false;
+    const { records } = parsed;
+    if (!records.length) return false;
+    const known = records.filter((r) => isKnownField(r.fieldId)).length;
+    return known >= 2 && known / records.length >= 0.3;
+  }
+
   // ---------------------------------------------------------------------------------------
   // Validation
 
@@ -200,6 +212,9 @@
         const iso = `${v.slice(4, 8)}-${v.slice(2, 4)}-${v.slice(0, 2)}`;
         if (iso > new Date().toISOString().slice(0, 10)) push("warning", r, "Geburtsdatum liegt in der Zukunft.");
       }
+    }
+    if (/[\x00-\x1f\x7f]/.test(v)) {
+      push("error", r, "Steuerzeichen (z. B. Tabulator) im Inhalt – GDT erlaubt nur druckbare Zeichen.");
     }
     if (def.type === "zeit" && v && !validTime(v)) push("error", r, `Uhrzeit „${v}“ entspricht nicht dem Format HHMMSS (6 Ziffern).`);
     if (def.type === "float" && v && !/^-?\d+(\.\d+)?$/.test(v)) {
@@ -308,7 +323,7 @@
     return { issues, version, standard };
   }
 
-  const api = { CHARSET_NAMES, fieldLabel, decode, encode, byteLength, parse, validate };
+  const api = { CHARSET_NAMES, fieldLabel, decode, encode, byteLength, parse, validate, looksLikeGdt };
   if (typeof module !== "undefined") module.exports = api;
   global.GdtCore = api;
 })(typeof window !== "undefined" ? window : globalThis);

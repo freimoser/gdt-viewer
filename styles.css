@@ -566,6 +566,16 @@ tbody tr:focus {
   color: var(--muted);
 }
 
+.more-rows {
+  display: block;
+  margin: 0.75rem auto;
+}
+
+.issue-more {
+  display: block;
+  color: var(--muted);
+}
+
 .results {
   background: var(--bg-elevated);
   border: 1px solid var(--border);

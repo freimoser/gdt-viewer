@@ -25,6 +25,7 @@ const GDT_FORMATS = {
   },
   gdt21_lf: {
     id: "gdt21_lf",
+    deviation: true,
     label: "GDT 2.1 – Abweichung: nur LF",
     description: "Robustheitstest: Unix-Zeilenenden (LF) statt des vorgeschriebenen CR+LF",
     lineEnding: "\n",
@@ -37,6 +38,7 @@ const GDT_FORMATS = {
   },
   gdt21_utf8: {
     id: "gdt21_utf8",
+    deviation: true,
     label: "GDT 2.1 – Abweichung: UTF-8 mit Umlauten",
     description: "Robustheitstest: UTF-8-kodiert (in GDT 2.1 nicht vorgesehen), Namen mit Umlauten, ohne Feld 9206",
     lineEnding: "\r\n",
@@ -80,8 +82,9 @@ const GDT_FORMATS = {
   },
   gdt31_lf: {
     id: "gdt31_lf",
-    label: "GDT 3.1 (LF)",
-    description: "GDT 3.1 mit Unix-Zeilenenden · Satzlänge Feld 8004",
+    deviation: true,
+    label: "GDT 3.1 – Abweichung: nur LF",
+    description: "Robustheitstest: GDT 3.1 mit Unix-Zeilenenden (LF) statt CR+LF · Satzlänge Feld 8004",
     lineEnding: "\n",
     withLength: true,
     charset: null,
@@ -129,6 +132,7 @@ const GDT_FORMATS = {
   },
   gdt_bare: {
     id: "gdt_bare",
+    deviation: true,
     label: "GDT 2.1 – Abweichung: ohne Längenpräfix",
     description: "Robustheitstest: nur 4-stellige Feldkennung + Inhalt, ohne die vorgeschriebene Zeilenlänge",
     lineEnding: "\r\n",
@@ -154,6 +158,7 @@ const GDT_FORMATS = {
   },
   gdt_no_8100: {
     id: "gdt_no_8100",
+    deviation: true,
     label: "GDT 2.1 – Abweichung: ohne Satzlänge 8100",
     description: "Robustheitstest: das Pflichtfeld 8100 (Satzlänge) fehlt",
     lineEnding: "\r\n",
@@ -547,7 +552,8 @@ function listFormats() {
 function generateRandomGdt(formatId) {
   let format;
   if (!formatId || formatId === "random") {
-    format = pick(Object.values(GDT_FORMATS));
+    // Random picks only conformant formats; deviations are chosen deliberately
+    format = pick(Object.values(GDT_FORMATS).filter((f) => !f.deviation));
   } else {
     format = GDT_FORMATS[formatId];
     if (!format) throw new Error(`Unbekanntes Format: ${formatId}`);
