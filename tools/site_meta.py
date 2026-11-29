@@ -86,6 +86,14 @@ PAGES = {
         "og_title": "GDT-Fehler beheben: Ursachen und Lösungen",
         "og_description": "Umlaute kaputt, Datei wird nicht eingelesen, Patient falsch zugeordnet – so finden und beheben Sie die Ursache.",
     },
+    "wissen/lokale-verarbeitung.html": {
+        "path": "wissen/lokale-verarbeitung.html",
+        "type": "article",
+        "title": "Lokale Verarbeitung: Daten bleiben im Browser | GDT Viewer",
+        "description": "Wie der GDT Viewer Dateien nur im Browser verarbeitet, wie Sie das selbst prüfen – und warum echte Patientendaten zum Testen tabu sind (DSGVO, § 203 StGB).",
+        "og_title": "Lokale Verarbeitung: GDT-Dateien bleiben im Browser",
+        "og_description": "Keine Übertragung, technisch erzwungen per Content Security Policy – plus rechtliche Hinweise zu echten Patientendaten.",
+    },
     "wissen/tool.html": {
         "path": "wissen/tool.html",
         "type": "article",
@@ -99,8 +107,8 @@ PAGES = {
 # Structured data per page. "modified" must match the visible "Aktualisiert" date on the page.
 # FAQPage / HowTo blocks stay hand-written in the pages next to the content they describe.
 LD = {
-    "index.html": {"schema": "WebPage", "published": "2026-07-18", "modified": "2026-11-05", "app": True},
-    "wissen/index.html": {"schema": "CollectionPage", "crumb": "Wissen", "published": "2026-07-20", "modified": "2026-11-05"},
+    "index.html": {"schema": "WebPage", "published": "2026-07-18", "modified": "2026-11-29", "app": True},
+    "wissen/index.html": {"schema": "CollectionPage", "crumb": "Wissen", "published": "2026-07-20", "modified": "2026-11-29"},
     "wissen/was-ist-gdt.html": {"schema": "Article", "crumb": "Was ist GDT?", "published": "2026-07-20", "modified": "2026-11-05",
                                 "headline": "Was ist GDT? Gerätedatentransfer erklärt"},
     "wissen/anbindung.html": {"schema": "Article", "crumb": "Anbindung", "published": "2026-07-20", "modified": "2026-11-05",
@@ -113,7 +121,9 @@ LD = {
                                     "headline": "GDT-Beispieldateien zum Download (GDT 2.1)"},
     "wissen/fehler.html": {"schema": "Article", "crumb": "Fehler beheben", "published": "2026-11-05", "modified": "2026-11-05",
                            "headline": "GDT-Fehler beheben: Ursachen und Lösungen"},
-    "wissen/tool.html": {"schema": "Article", "crumb": "Tool-Hilfe", "published": "2026-07-20", "modified": "2026-10-27",
+    "wissen/lokale-verarbeitung.html": {"schema": "Article", "crumb": "Lokale Verarbeitung", "published": "2026-11-29", "modified": "2026-11-29",
+                                        "headline": "Lokale Verarbeitung: Ihre GDT-Datei verlässt den Browser nicht"},
+    "wissen/tool.html": {"schema": "Article", "crumb": "Tool-Hilfe", "published": "2026-07-20", "modified": "2026-11-29",
                          "headline": "Wie der GDT Viewer hilft", "app": True},
 }
 

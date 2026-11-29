@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- seo:start -->
+  <title>Lokale Verarbeitung: Daten bleiben im Browser | GDT Viewer</title>
+  <meta name="description" content="Wie der GDT Viewer Dateien nur im Browser verarbeitet, wie Sie das selbst prüfen – und warum echte Patientendaten zum Testen tabu sind (DSGVO, § 203 StGB)." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0f1419" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="canonical" href="https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:site_name" content="GDT Viewer" />
+  <meta property="og:title" content="Lokale Verarbeitung: GDT-Dateien bleiben im Browser" />
+  <meta property="og:description" content="Keine Übertragung, technisch erzwungen per Content Security Policy – plus rechtliche Hinweise zu echten Patientendaten." />
+  <meta property="og:url" content="https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html" />
+  <meta property="og:image" content="https://freimoser.github.io/gdt-viewer/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="GDT Viewer: GDT-Dateien online lesen und Testdaten erzeugen – Beispiel einer Feldtabelle" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lokale Verarbeitung: GDT-Dateien bleiben im Browser" />
+  <meta name="twitter:description" content="Keine Übertragung, technisch erzwungen per Content Security Policy – plus rechtliche Hinweise zu echten Patientendaten." />
+  <meta name="twitter:image" content="https://freimoser.github.io/gdt-viewer/og-image.png" />
+  <meta name="twitter:image:alt" content="GDT Viewer: GDT-Dateien online lesen und Testdaten erzeugen – Beispiel einer Feldtabelle" />
+  <!-- seo:end -->
+  <!-- seo-ld:start -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://freimoser.github.io/gdt-viewer/#organization",
+      "name": "GDT Viewer",
+      "url": "https://freimoser.github.io/gdt-viewer/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://freimoser.github.io/gdt-viewer/icon-192.png",
+        "width": 192,
+        "height": 192
+      },
+      "sameAs": [
+        "https://github.com/freimoser/gdt-viewer"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://freimoser.github.io/gdt-viewer/#website",
+      "name": "GDT Viewer",
+      "url": "https://freimoser.github.io/gdt-viewer/",
+      "inLanguage": "de-DE",
+      "description": "GDT Viewer und Wissensportal zum Gerätedatentransfer (GDT) für Praxissoftware und Medizintechnik in Deutschland.",
+      "publisher": {
+        "@id": "https://freimoser.github.io/gdt-viewer/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html#webpage",
+      "url": "https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html",
+      "name": "Lokale Verarbeitung: Daten bleiben im Browser | GDT Viewer",
+      "description": "Wie der GDT Viewer Dateien nur im Browser verarbeitet, wie Sie das selbst prüfen – und warum echte Patientendaten zum Testen tabu sind (DSGVO, § 203 StGB).",
+      "inLanguage": "de-DE",
+      "isPartOf": {
+        "@id": "https://freimoser.github.io/gdt-viewer/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://freimoser.github.io/gdt-viewer/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "about": {
+        "@type": "Thing",
+        "name": "Gerätedatentransfer",
+        "alternateName": [
+          "GDT",
+          "GDT-Schnittstelle"
+        ]
+      },
+      "breadcrumb": {
+        "@id": "https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GDT Viewer",
+          "item": "https://freimoser.github.io/gdt-viewer/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Wissen",
+          "item": "https://freimoser.github.io/gdt-viewer/wissen/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lokale Verarbeitung",
+          "item": "https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html#article",
+      "headline": "Lokale Verarbeitung: Ihre GDT-Datei verlässt den Browser nicht",
+      "description": "Wie der GDT Viewer Dateien nur im Browser verarbeitet, wie Sie das selbst prüfen – und warum echte Patientendaten zum Testen tabu sind (DSGVO, § 203 StGB).",
+      "inLanguage": "de-DE",
+      "image": "https://freimoser.github.io/gdt-viewer/og-image.png",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@id": "https://freimoser.github.io/gdt-viewer/#organization"
+      },
+      "publisher": {
+        "@id": "https://freimoser.github.io/gdt-viewer/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html#webpage"
+      },
+      "isPartOf": {
+        "@id": "https://freimoser.github.io/gdt-viewer/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Gerätedatentransfer",
+        "alternateName": [
+          "GDT",
+          "GDT-Schnittstelle"
+        ]
+      }
+    }
+  ]
+}
+  </script>
+  <!-- seo-ld:end -->
+  <link rel="stylesheet" href="../styles.css?v=ab1f5243" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wird meine GDT-Datei beim GDT Viewer hochgeladen?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Datei wird mit der File-API des Browsers ausschließlich im Arbeitsspeicher des geöffneten Tabs gelesen. Es gibt keinen Server, der Dateien annimmt, und eine Content Security Policy verbietet dem Browser, Daten an fremde Server zu senden." }
+      },
+      {
+        "@type": "Question",
+        "name": "Darf ich echte Patientendaten zum Testen verwenden?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In aller Regel nicht. Patientendaten sind Gesundheitsdaten nach Art. 9 DSGVO und unterliegen der Schweigepflicht nach § 203 StGB. Laut der Kurzposition der BfDI vom 10.06.2025 sind Tests mit Echtdaten nur in engen Grenzen zu rechtfertigen, wenn synthetische, anonymisierte und pseudonymisierte Daten nicht in Frage kommen. Für Tests eignen sich der Generator und die Beispieldateien mit fiktiven Daten." }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie kann ich selbst prüfen, dass keine Daten übertragen werden?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Öffnen Sie die Entwicklerwerkzeuge des Browsers (F12) im Reiter Netzwerk und laden Sie eine Datei: Es entsteht keine neue Anfrage. Oder laden Sie die Seite, trennen Sie die Internetverbindung und öffnen Sie dann eine Datei – der Viewer funktioniert weiter." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- site-header:start -->
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../">
+        <span class="site-brand-mark" aria-hidden="true">GDT</span>
+        <span class="site-brand-name">GDT Viewer</span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="../">Viewer</a>
+        <a href="./">Wissen</a>
+        <a href="was-ist-gdt.html">Was ist GDT?</a>
+        <a href="feldkennungen.html">Feldkennungen</a>
+        <a href="beispieldateien.html">Beispieldateien</a>
+        <a href="fehler.html">Fehler beheben</a>
+        <a href="anbindung.html">Anbindung</a>
+      </nav>
+    </div>
+  </header>
+  <div class="privacy-strip">
+    <p class="privacy-strip-inner">
+      <svg class="privacy-strip-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span><a href="lokale-verarbeitung.html"><strong>100 % lokal:</strong> Dateien verlassen Ihren Browser nicht</a></span>
+      <span class="privacy-strip-sep" aria-hidden="true">·</span>
+      <span>Zum Testen bitte nur fiktive Daten – <a href="lokale-verarbeitung.html#keine-echtdaten">keine echten Patientendaten</a></span>
+    </p>
+  </div>
+  <script src="../nav.js?v=eea323e6"></script>
+  <!-- site-header:end -->
+  <div class="page page-content">
+    <main id="main">
+
+    <header class="hero-article">
+      <!-- breadcrumb:start -->
+      <nav class="breadcrumb" aria-label="Brotkrumen">
+        <ol>
+          <li><a href="../">GDT Viewer</a></li>
+          <li><a href="./">Wissen</a></li>
+          <li><span aria-current="page">Lokale Verarbeitung</span></li>
+        </ol>
+      </nav>
+      <!-- breadcrumb:end -->
+      <h1>Lokale Verarbeitung: Ihre GDT-Datei verlässt den Browser nicht</h1>
+      <p class="lead">
+        Der GDT Viewer liest, prüft und erzeugt Dateien <strong>ausschließlich in Ihrem Browser</strong>. Es gibt
+        keinen Server, der Dateien annimmt, und der Browser ist technisch so eingestellt, dass er Daten gar nicht
+        an andere Server senden darf. Hier steht, wie das funktioniert, wie Sie es selbst prüfen – und warum Sie
+        zum Testen trotzdem keine echten Patientendaten verwenden sollten.
+      </p>
+      <p class="meta-line">Aktualisiert: 29. November 2026 · Kein Rechtsrat – bei Fragen hilft Ihr Datenschutzbeauftragter</p>
+    </header>
+
+    <div class="callout callout-warning" id="keine-echtdaten-hinweis" role="note">
+      <span class="callout-title">Zum Testen nur fiktive Daten verwenden</span>
+      <p>
+        Auch wenn technisch nichts übertragen wird: Echte Patientendaten sind <strong>Gesundheitsdaten</strong>
+        (Art. 9 DSGVO) und unterliegen der <strong>ärztlichen Schweigepflicht</strong> (§ 203 StGB). Für Tests,
+        Schulungen und Fehlersuche sind sie in aller Regel nicht erforderlich und damit nicht zulässig. Nutzen Sie
+        den <a href="../">Generator</a> oder die <a href="beispieldateien.html">Beispieldateien</a>.
+        <a href="#keine-echtdaten">Warum das so ist</a>
+      </p>
+    </div>
+
+    <nav class="toc" aria-label="Inhaltsverzeichnis">
+      <p class="toc-title">Inhalt</p>
+      <ol>
+        <li><a href="#technik">So funktioniert die lokale Verarbeitung</a></li>
+        <li><a href="#sperre">Technische Sperre: Content Security Policy</a></li>
+        <li><a href="#uebertragen">Was beim Aufruf trotzdem übertragen wird</a></li>
+        <li><a href="#selbst-pruefen">Selbst prüfen in drei Minuten</a></li>
+        <li><a href="#keine-echtdaten">Warum keine echten Patientendaten zum Testen?</a></li>
+        <li><a href="#empfehlung">Was stattdessen tun?</a></li>
+        <li><a href="#quellen">Quellen</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <h2 id="technik">So funktioniert die lokale Verarbeitung</h2>
+      <ol>
+        <li>
+          <strong>Die Website ist statisch.</strong> Der Server (GitHub Pages) liefert nur HTML-, CSS- und
+          JavaScript-Dateien aus. Es gibt kein Backend, keine Datenbank und keine Schnittstelle, die Dateien
+          entgegennimmt – ein „Upload“ ist schlicht nicht vorgesehen.
+        </li>
+        <li>
+          <strong>Ihre Datei wird im Tab gelesen.</strong> Wenn Sie eine Datei auswählen oder in das Feld ziehen,
+          übergibt der Browser sie über die File-API nur an das Skript dieser Seite. Das Skript liest die Bytes in
+          den Arbeitsspeicher des Tabs, erkennt den Zeichensatz, zerlegt die Zeilen und prüft sie – alles in
+          <a href="https://github.com/freimoser/gdt-viewer/blob/main/gdt-core.js?v=9eefcde3">gdt-core.js</a>, ohne einen
+          einzigen Netzwerkaufruf.
+        </li>
+        <li>
+          <strong>Nichts wird gespeichert.</strong> Der Viewer setzt keine Cookies und nutzt weder Local Storage
+          noch IndexedDB. Mit „Neue Datei“, dem Neuladen oder Schließen des Tabs ist der Inhalt verschwunden.
+        </li>
+        <li>
+          <strong>Downloads entstehen lokal.</strong> „Download“ und „Als .gdt speichern“ erzeugen die Datei im
+          Browser und geben sie direkt an Ihren Rechner – sie kommt nicht vom Server.
+        </li>
+        <li>
+          <strong>Der Code ist offen.</strong> Der gesamte Quelltext steht unter MIT-Lizenz auf
+          <a href="https://github.com/freimoser/gdt-viewer">GitHub</a> und kann von jedem geprüft werden.
+        </li>
+      </ol>
+
+      <h2 id="sperre">Technische Sperre: Content Security Policy</h2>
+      <p>
+        Dass keine Daten abfließen, ist nicht nur ein Versprechen unseres Codes. Jede Seite enthält eine
+        <strong>Content Security Policy</strong> (CSP) – eine Anweisung an Ihren Browser, was diese Seite
+        überhaupt darf. Der Browser setzt sie selbst durch:
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle: Regeln der Content Security Policy">
+        <table>
+          <thead>
+            <tr><th scope="col">Regel</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>connect-src 'self'</code></td><td>Datenanfragen (fetch, XHR, sendBeacon, WebSocket) nur an diese Website – nie an fremde Server</td></tr>
+            <tr><td><code>img-src 'self' data:</code></td><td>Keine Bilder von fremden Servern – damit ist auch das Ausleiten von Daten über „Tracking-Pixel“ gesperrt</td></tr>
+            <tr><td><code>script-src 'self'</code></td><td>Nur eigene Skripte; kein eingeschleuster oder nachgeladener Fremdcode, keine Inline-Skripte</td></tr>
+            <tr><td><code>form-action 'none'</code></td><td>Formulare können nirgendwohin abgeschickt werden</td></tr>
+            <tr><td><code>default-src 'none'</code></td><td>Alles, was nicht ausdrücklich erlaubt ist, ist verboten – auch eingebettete Fremdseiten</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Wir haben das getestet: Ein absichtlicher Versuch, Testdaten per <code>fetch</code>, Bild-Pixel oder
+        <code>sendBeacon</code> an einen fremden Server zu schicken, wird vom Browser mit einer CSP-Meldung blockiert.
+        Die einzige erlaubte Anfrage ist das Lesen der <a href="beispieldateien.html">Beispieldateien</a> von dieser
+        Website – dabei werden keine Daten von Ihnen gesendet.
+      </p>
+
+      <h2 id="uebertragen">Was beim Aufruf trotzdem übertragen wird</h2>
+      <p>
+        Wie bei jeder Website erfährt der Hosting-Dienst GitHub (GitHub Pages) beim <strong>Aufruf der Seite</strong>
+        technische Verbindungsdaten wie IP-Adresse, Zeitpunkt und Browser-Kennung. Das betrifft das Laden der Seite,
+        <strong>nicht</strong> die Dateien, die Sie anschließend öffnen. Es gibt keine Analyse- oder Tracking-Werkzeuge.
+      </p>
+
+      <h2 id="selbst-pruefen">Selbst prüfen in drei Minuten</h2>
+      <ol>
+        <li>
+          <strong>Netzwerk beobachten:</strong> Entwicklerwerkzeuge öffnen (<kbd>F12</kbd>, auf dem Mac
+          <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>I</kbd>), Reiter „Netzwerk“ wählen, dann eine Datei laden. Es erscheint
+          keine neue Anfrage.
+        </li>
+        <li>
+          <strong>Offline-Test:</strong> Viewer laden, WLAN bzw. Netzwerkkabel trennen, dann eine Datei öffnen.
+          Lesen, Prüfen und Erzeugen funktionieren weiter – es gibt ja nichts, wohin gesendet würde.
+        </li>
+        <li>
+          <strong>Regeln ansehen:</strong> Seitenquelltext öffnen (<kbd>Strg</kbd> + <kbd>U</kbd>, auf dem Mac
+          <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>U</kbd>) – ganz oben steht
+          die Zeile <code>Content-Security-Policy</code> mit den Regeln aus der Tabelle oben.
+        </li>
+      </ol>
+
+      <h2 id="keine-echtdaten">Warum keine echten Patientendaten zum Testen?</h2>
+      <p>
+        Technisch könnte der Viewer auch eine echte Exportdatei aus Ihrer Praxissoftware anzeigen, ohne dass sie
+        den Rechner verlässt. Zum <strong>Testen, Ausprobieren und Schulen</strong> sollten Sie dennoch keine echten
+        Patientendaten verwenden – aus zwei Gründen.
+      </p>
+
+      <h3>1. Sie müssten einer Website vertrauen</h3>
+      <p>
+        Unsere Zusicherung beruht darauf, dass Sie dem Code dieser Website vertrauen. Eine Website kann sich ändern,
+        und Browser-Erweiterungen mit Zugriff auf alle Seiten können Inhalte im Tab mitlesen. Wer mit echten
+        Gesundheitsdaten arbeitet, darf sich nicht auf die Zusage eines Werkzeugs verlassen, das nicht von der Praxis
+        oder ihrem IT-Dienstleister freigegeben wurde.
+      </p>
+
+      <h3>2. Es ist in aller Regel nicht zulässig</h3>
+      <ul>
+        <li>
+          <strong>Gesundheitsdaten sind besonders geschützt.</strong> Nach Art. 9 Abs. 1 DSGVO ist ihre Verarbeitung
+          grundsätzlich untersagt und nur in den Ausnahmen des Abs. 2 erlaubt – etwa für die Behandlung selbst.
+          Testen und Ausprobieren ist ein anderer Zweck.
+        </li>
+        <li>
+          <strong>Zweckbindung und Datenminimierung.</strong> Daten dürfen nur für den Zweck verarbeitet werden, für
+          den sie erhoben wurden, und nur so viel wie nötig (Art. 5 Abs. 1 lit. b und c DSGVO). Software muss
+          datenschutzfreundlich getestet werden (Art. 25 DSGVO). Der EuGH hat 2022 entschieden, dass Tests mit
+          Echtdaten nur nach einer strengen Vereinbarkeitsprüfung zulässig sein können – dabei zählt ausdrücklich
+          die Art der Daten (Urteil C-77/21).
+        </li>
+        <li>
+          <strong>Die Datenschutzaufsicht verlangt eine Prüffolge.</strong> Laut der Kurzposition der
+          Bundesbeauftragten für den Datenschutz (BfDI) vom 10.06.2025 sind Software-Tests „keine Ausnahmebereiche“
+          und so zu gestalten, dass in der Regel keine oder weniger personenbezogene Daten verarbeitet werden als im
+          Echtbetrieb. Echtdaten lassen sich nur in engen Grenzen rechtfertigen – erst wenn synthetische, anonymisierte
+          und pseudonymisierte Daten ausscheiden. Echtdaten ohne Schutzmaßnahmen zum Ausprobieren in ein System zu
+          laden, nennt die BfDI „unzulässig und ungeeignet“. Gerade im Gesundheitswesen ist eine Anonymisierung
+          mitunter gar nicht möglich.
+        </li>
+        <li>
+          <strong>Ärztliche Schweigepflicht.</strong> Wer als Ärztin, Arzt, Praxismitarbeiter oder mitwirkender
+          Dienstleister ein Patientengeheimnis unbefugt offenbart, kann sich nach § 203 StGB strafbar machen. Dieses
+          Risiko entsteht schnell, wenn eine echte GDT-Datei zur Fehlersuche per E-Mail an einen Hersteller, in ein
+          Support-Ticket, in ein Forum oder in ein anderes Online-Werkzeug gelangt.
+        </li>
+      </ul>
+
+      <h2 id="empfehlung">Was stattdessen tun?</h2>
+      <ul>
+        <li><strong>Testdaten erzeugen:</strong> Der <a href="../">Generator</a> erzeugt normgerechte GDT-Dateien mit fiktiven Patienten.</li>
+        <li><strong>Beispieldateien nutzen:</strong> Für jede Satzart gibt es eine geprüfte <a href="beispieldateien.html">Beispieldatei</a>.</li>
+        <li><strong>Fehler nachstellen:</strong> Den Aufbau einer problematischen Datei mit erfundenen Werten nachbauen – Längen, Zeichensatz und Felder entscheiden über den Fehler, nicht der echte Patient.</li>
+        <li>
+          <strong>Wenn es ohne Echtdatei nicht geht:</strong> Nur auf freigegebenen Praxisrechnern, vorher mit der
+          oder dem Datenschutzbeauftragten abstimmen, die Datei nicht weitergeben und danach löschen.
+        </li>
+      </ul>
+
+      <h2 id="quellen">Quellen</h2>
+      <ul>
+        <li><a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679">Datenschutz-Grundverordnung (DSGVO)</a>, Art. 5, 6 Abs. 4, 9 und 25</li>
+        <li><a href="https://www.gesetze-im-internet.de/stgb/__203.html">§ 203 StGB – Verletzung von Privatgeheimnissen</a></li>
+        <li><a href="https://curia.europa.eu/juris/liste.jsf?num=C-77/21">EuGH, Urteil vom 20.10.2022, C-77/21 (Digi)</a> – Weiterverarbeitung zu Testzwecken</li>
+        <li><a href="https://www.bfdi.bund.de/DE/Fachthemen/Inhalte/Technik/Kurzposition_Testdaten.html">BfDI: Kurzposition „Personenbezogene Daten bei Software-Entwicklung und -Tests“</a>, 10.06.2025</li>
+        <li><a href="https://developer.mozilla.org/de/docs/Web/HTTP/CSP">MDN: Content Security Policy</a> – wie Browser die Regeln durchsetzen</li>
+      </ul>
+      <p>
+        Diese Seite erklärt die Rechtslage allgemein und ersetzt keine Rechtsberatung. Für die konkrete Situation in
+        Ihrer Praxis ist Ihre oder Ihr Datenschutzbeauftragte zuständig.
+      </p>
+    </article>
+
+    <div class="cta-box">
+      <p>
+        <strong>Sicher testen – mit fiktiven Daten</strong>
+        Der Generator erzeugt normgerechte GDT-Dateien in Sekunden, ganz ohne echte Patienten.
+      </p>
+      <a class="btn btn-primary" href="../">Testdaten erzeugen</a>
+    </div>
+
+    <section class="related">
+      <h2>Weiterlesen</h2>
+      <div class="card-grid">
+        <a class="card-link" href="beispieldateien.html"><h3>Beispieldateien</h3><p>Geprüfte GDT-Dateien mit fiktiven Daten.</p></a>
+        <a class="card-link" href="fehler.html"><h3>GDT-Fehler beheben</h3><p>Fehler finden, ohne echte Daten weiterzugeben.</p></a>
+        <a class="card-link" href="tool.html"><h3>Tool-Hilfe</h3><p>Was der GDT Viewer kann.</p></a>
+      </div>
+    </section>
+
+    </main>
+
+    <!-- site-footer:start -->
+    <footer class="site-footer">
+      <div class="site-footer-grid">
+        <div>
+          <h2>Tool</h2>
+          <ul>
+            <li><a href="../">GDT Viewer</a></li>
+            <li><a href="tool.html">Tool-Hilfe</a></li>
+            <li><a href="https://github.com/freimoser/gdt-viewer">GitHub Repository</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Wissen</h2>
+          <ul>
+            <li><a href="./">Übersicht</a></li>
+            <li><a href="was-ist-gdt.html">Was ist GDT?</a></li>
+            <li><a href="feldkennungen.html">GDT-Feldkennungen</a></li>
+            <li><a href="beispieldateien.html">GDT-Beispieldateien</a></li>
+            <li><a href="fehler.html">GDT-Fehler beheben</a></li>
+            <li><a href="anbindung.html">GDT-Anbindung</a></li>
+            <li><a href="tutorial.html">Tutorial für Anfänger</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Hinweise</h2>
+          <ul>
+            <li><a href="lokale-verarbeitung.html">Lokale Verarbeitung: Dateien bleiben im Browser</a></li>
+            <li><a href="lokale-verarbeitung.html#keine-echtdaten">Keine echten Patientendaten zum Testen</a></li>
+            <li>Kein Medizinprodukt · nur Hilfswerkzeug</li>
+            <li>Open Source · Lizenz: MIT</li>
+          </ul>
+        </div>
+      </div>
+      <p class="site-footer-note">GDT Viewer für Praxis-IT &amp; Medizintechnik in Deutschland</p>
+    </footer>
+    <!-- site-footer:end -->
+  </div>
+</body>
+</html>

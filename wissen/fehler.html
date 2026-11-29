@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- seo:start -->
   <title>GDT-Fehler beheben: Umlaute, Längen, Import | GDT Viewer</title>
@@ -146,7 +147,7 @@
 }
   </script>
   <!-- seo-ld:end -->
-  <link rel="stylesheet" href="../styles.css?v=03605964" />
+  <link rel="stylesheet" href="../styles.css?v=ab1f5243" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
@@ -200,16 +201,15 @@
       </nav>
     </div>
   </header>
-  <script>
-    // Mobile: the link row scrolls sideways – bring the current page's link into view
-    (function () {
-      var nav = document.querySelector(".site-nav");
-      var cur = nav && nav.querySelector("[aria-current]");
-      if (!cur || nav.scrollWidth <= nav.clientWidth) return;
-      var offset = cur.getBoundingClientRect().left - nav.getBoundingClientRect().left;
-      nav.scrollLeft = offset - (nav.clientWidth - cur.offsetWidth) / 2;
-    })();
-  </script>
+  <div class="privacy-strip">
+    <p class="privacy-strip-inner">
+      <svg class="privacy-strip-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span><a href="lokale-verarbeitung.html"><strong>100 % lokal:</strong> Dateien verlassen Ihren Browser nicht</a></span>
+      <span class="privacy-strip-sep" aria-hidden="true">·</span>
+      <span>Zum Testen bitte nur fiktive Daten – <a href="lokale-verarbeitung.html#keine-echtdaten">keine echten Patientendaten</a></span>
+    </p>
+  </div>
+  <script src="../nav.js?v=eea323e6"></script>
   <!-- site-header:end -->
   <div class="page page-content">
     <main id="main">
@@ -407,8 +407,9 @@
         <div>
           <h2>Hinweise</h2>
           <ul>
+            <li><a href="lokale-verarbeitung.html">Lokale Verarbeitung: Dateien bleiben im Browser</a></li>
+            <li><a href="lokale-verarbeitung.html#keine-echtdaten">Keine echten Patientendaten zum Testen</a></li>
             <li>Kein Medizinprodukt · nur Hilfswerkzeug</li>
-            <li>Dateiinhalte bleiben im Browser</li>
             <li>Open Source · Lizenz: MIT</li>
           </ul>
         </div>

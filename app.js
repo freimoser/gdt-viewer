@@ -344,7 +344,10 @@ browseBtn.addEventListener("click", (e) => {
 });
 
 // Mouse users can click anywhere in the zone; keyboard users use the button
-dropzone.addEventListener("click", () => fileInput.click());
+dropzone.addEventListener("click", (e) => {
+  if (e.target.closest("a")) return;
+  fileInput.click();
+});
 
 fileInput.addEventListener("change", () => {
   const file = fileInput.files?.[0];

@@ -10,7 +10,11 @@ Quelle: https://freimoser.github.io/gdt-viewer/
 
 Gerätedatentransfer-Dateien online lesen, nach GDT 2.1 prüfen & Testdaten erzeugen
 
-100 % lokal – nichts wird hochgeladen
+[100 % lokal – nichts wird hochgeladen](https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html)
+
+**Bitte keine echten Patientendaten zum Testen**
+
+Auch wenn nichts übertragen wird: Echte Patientendaten sind Gesundheitsdaten (Art. 9 DSGVO) und unterliegen der Schweigepflicht (§ 203 StGB). Zum Testen, Ausprobieren und Schulen sind sie in aller Regel nicht zulässig. Nutzen Sie den Generator unten oder die [Beispieldateien](https://freimoser.github.io/gdt-viewer/wissen/beispieldateien.html). [Warum?](https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html#keine-echtdaten)
 
 ## Zufällige GDT erzeugen
 
@@ -25,8 +29,8 @@ Geprüft werden Zeilen- und Satzlängen, Pflichtfelder, Feldlängen, Datums- und
 - Unterstützt typische GDT 2.x-Zeilen: `Länge (3) + Feld-ID (4) + Inhalt`
 - Generator: GDT **2.1** und **3.0/3.1** · [Satzarten](https://freimoser.github.io/gdt-viewer/wissen/was-ist-gdt.html#satzarten) `6301`, `6302`, `6310`
 - [3.x](https://freimoser.github.io/gdt-viewer/wissen/was-ist-gdt.html#versionen): Satzlänge Feld `8004`, Version `03.00`/`03.10`, optional `3618`/`3619`, Datum `6200` als YYYYMMDD
-- Die Datei bleibt in deinem Browser – es gibt keinen Server-Upload
-- Nur Testdaten erzeugen; echte Patientendaten nicht unnötig teilen
+- Die Datei bleibt in Ihrem Browser – es gibt keinen Server-Upload ([technische Erklärung](https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html))
+- Zum Testen nur fiktive Daten verwenden – keine echten Patientendaten ([rechtliche Hinweise](https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html#keine-echtdaten))
 
 ## GDT lernen
 
@@ -46,7 +50,7 @@ Ziehen Sie die .gdt- oder .txt-Datei in das Feld oben oder klicken Sie auf „Da
 
 ### Werden meine GDT-Dateien auf einen Server hochgeladen?
 
-Nein. Die Datei wird ausschließlich im Browser per JavaScript gelesen. Die Website besteht nur aus statischen Dateien auf GitHub Pages; Dateiinhalte werden nicht übertragen oder gespeichert.
+Nein. Die Datei wird ausschließlich im Browser gelesen und nirgendwohin gesendet. Die Website besteht nur aus statischen Dateien auf GitHub Pages, und eine Content Security Policy verbietet dem Browser, Daten an fremde Server zu schicken. Zum Testen sollten Sie trotzdem nur fiktive Daten verwenden – echte Patientendaten sind Gesundheitsdaten (Art. 9 DSGVO) und unterliegen der Schweigepflicht (§ 203 StGB). [Wie das technisch funktioniert](https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html)
 
 ### Welche GDT-Versionen unterstützt der Viewer?
 
@@ -72,12 +76,13 @@ Quelle: https://freimoser.github.io/gdt-viewer/wissen/
 
 Kompakte, praxisnahe Erklärungen zur **GDT-Schnittstelle** (Gerätedatentransfer) in der deutschen Arztpraxis und Medizintechnik – von den Grundlagen über die Anbindung bis zum Anfänger-Tutorial und dem Nutzen des kostenlosen GDT Viewers.
 
-*Aktualisiert: 5. November 2026 · Sprache: Deutsch · Fokus: Deutschland / Praxis-IT*
+*Aktualisiert: 29. November 2026 · Sprache: Deutsch · Fokus: Deutschland / Praxis-IT*
 
 - [Was ist GDT?](https://freimoser.github.io/gdt-viewer/wissen/was-ist-gdt.html): Definition, Dateiaufbau, Feldkennungen, GDT 2.1 vs. 3.x und typische Satzarten.
 - [GDT-Feldkennungen](https://freimoser.github.io/gdt-viewer/wissen/feldkennungen.html): Alle Felder und Satzarten der GDT-Schnittstelle 2.1 mit Länge, Format und Beispiel.
 - [GDT-Beispieldateien](https://freimoser.github.io/gdt-viewer/wissen/beispieldateien.html): Normgerechte Dateien für jede Satzart – herunterladen oder direkt im Viewer öffnen.
 - [GDT-Fehler beheben](https://freimoser.github.io/gdt-viewer/wissen/fehler.html): Umlaute, Längenfehler, nicht eingelesene Dateien – Ursachen und Lösungen.
+- [Lokale Verarbeitung](https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html): Warum Dateien den Browser nicht verlassen – und warum Sie trotzdem nur mit fiktiven Daten testen sollten.
 - [GDT-Anbindung](https://freimoser.github.io/gdt-viewer/wissen/anbindung.html): So tauschen Praxissoftware und Gerät Dateien aus – Verzeichnisse, Aufruf, Import/Export.
 - [Anfänger-Tutorial](https://freimoser.github.io/gdt-viewer/wissen/tutorial.html): Schritt für Einsteiger: erste GDT-Datei lesen, Felder deuten, Testdaten erzeugen.
 - [Wie der GDT Viewer hilft](https://freimoser.github.io/gdt-viewer/wissen/tool.html): Debuggen, schulen, Formate vergleichen – lokal im Browser ohne Server-Upload.
@@ -736,13 +741,91 @@ Die meisten Textfelder sind auf 60 Zeichen begrenzt, Name und Vorname auf 28. L�
 
 ---
 
+Quelle: https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html
+
+# Lokale Verarbeitung: Ihre GDT-Datei verlässt den Browser nicht
+
+Der GDT Viewer liest, prüft und erzeugt Dateien **ausschließlich in Ihrem Browser**. Es gibt keinen Server, der Dateien annimmt, und der Browser ist technisch so eingestellt, dass er Daten gar nicht an andere Server senden darf. Hier steht, wie das funktioniert, wie Sie es selbst prüfen – und warum Sie zum Testen trotzdem keine echten Patientendaten verwenden sollten.
+
+*Aktualisiert: 29. November 2026 · Kein Rechtsrat – bei Fragen hilft Ihr Datenschutzbeauftragter*
+
+**Zum Testen nur fiktive Daten verwenden**
+
+Auch wenn technisch nichts übertragen wird: Echte Patientendaten sind **Gesundheitsdaten** (Art. 9 DSGVO) und unterliegen der **ärztlichen Schweigepflicht** (§ 203 StGB). Für Tests, Schulungen und Fehlersuche sind sie in aller Regel nicht erforderlich und damit nicht zulässig. Nutzen Sie den [Generator](https://freimoser.github.io/gdt-viewer/) oder die [Beispieldateien](https://freimoser.github.io/gdt-viewer/wissen/beispieldateien.html). Warum das so ist
+
+## So funktioniert die lokale Verarbeitung
+
+1. **Die Website ist statisch.** Der Server (GitHub Pages) liefert nur HTML-, CSS- und JavaScript-Dateien aus. Es gibt kein Backend, keine Datenbank und keine Schnittstelle, die Dateien entgegennimmt – ein „Upload“ ist schlicht nicht vorgesehen.
+2. **Ihre Datei wird im Tab gelesen.** Wenn Sie eine Datei auswählen oder in das Feld ziehen, übergibt der Browser sie über die File-API nur an das Skript dieser Seite. Das Skript liest die Bytes in den Arbeitsspeicher des Tabs, erkennt den Zeichensatz, zerlegt die Zeilen und prüft sie – alles in [gdt-core.js](https://github.com/freimoser/gdt-viewer/blob/main/gdt-core.js?v=9eefcde3), ohne einen einzigen Netzwerkaufruf.
+3. **Nichts wird gespeichert.** Der Viewer setzt keine Cookies und nutzt weder Local Storage noch IndexedDB. Mit „Neue Datei“, dem Neuladen oder Schließen des Tabs ist der Inhalt verschwunden.
+4. **Downloads entstehen lokal.** „Download“ und „Als .gdt speichern“ erzeugen die Datei im Browser und geben sie direkt an Ihren Rechner – sie kommt nicht vom Server.
+5. **Der Code ist offen.** Der gesamte Quelltext steht unter MIT-Lizenz auf [GitHub](https://github.com/freimoser/gdt-viewer) und kann von jedem geprüft werden.
+
+## Technische Sperre: Content Security Policy
+
+Dass keine Daten abfließen, ist nicht nur ein Versprechen unseres Codes. Jede Seite enthält eine **Content Security Policy** (CSP) – eine Anweisung an Ihren Browser, was diese Seite überhaupt darf. Der Browser setzt sie selbst durch:
+
+| Regel | Wirkung |
+|---|---|
+| `connect-src 'self'` | Datenanfragen (fetch, XHR, sendBeacon, WebSocket) nur an diese Website – nie an fremde Server |
+| `img-src 'self' data:` | Keine Bilder von fremden Servern – damit ist auch das Ausleiten von Daten über „Tracking-Pixel“ gesperrt |
+| `script-src 'self'` | Nur eigene Skripte; kein eingeschleuster oder nachgeladener Fremdcode, keine Inline-Skripte |
+| `form-action 'none'` | Formulare können nirgendwohin abgeschickt werden |
+| `default-src 'none'` | Alles, was nicht ausdrücklich erlaubt ist, ist verboten – auch eingebettete Fremdseiten |
+
+Wir haben das getestet: Ein absichtlicher Versuch, Testdaten per `fetch`, Bild-Pixel oder `sendBeacon` an einen fremden Server zu schicken, wird vom Browser mit einer CSP-Meldung blockiert. Die einzige erlaubte Anfrage ist das Lesen der [Beispieldateien](https://freimoser.github.io/gdt-viewer/wissen/beispieldateien.html) von dieser Website – dabei werden keine Daten von Ihnen gesendet.
+
+## Was beim Aufruf trotzdem übertragen wird
+
+Wie bei jeder Website erfährt der Hosting-Dienst GitHub (GitHub Pages) beim **Aufruf der Seite** technische Verbindungsdaten wie IP-Adresse, Zeitpunkt und Browser-Kennung. Das betrifft das Laden der Seite, **nicht** die Dateien, die Sie anschließend öffnen. Es gibt keine Analyse- oder Tracking-Werkzeuge.
+
+## Selbst prüfen in drei Minuten
+
+1. **Netzwerk beobachten:** Entwicklerwerkzeuge öffnen (F12, auf dem Mac ⌥ ⌘ I), Reiter „Netzwerk“ wählen, dann eine Datei laden. Es erscheint keine neue Anfrage.
+2. **Offline-Test:** Viewer laden, WLAN bzw. Netzwerkkabel trennen, dann eine Datei öffnen. Lesen, Prüfen und Erzeugen funktionieren weiter – es gibt ja nichts, wohin gesendet würde.
+3. **Regeln ansehen:** Seitenquelltext öffnen (Strg + U, auf dem Mac ⌥ ⌘ U) – ganz oben steht die Zeile `Content-Security-Policy` mit den Regeln aus der Tabelle oben.
+
+## Warum keine echten Patientendaten zum Testen?
+
+Technisch könnte der Viewer auch eine echte Exportdatei aus Ihrer Praxissoftware anzeigen, ohne dass sie den Rechner verlässt. Zum **Testen, Ausprobieren und Schulen** sollten Sie dennoch keine echten Patientendaten verwenden – aus zwei Gründen.
+
+### 1. Sie müssten einer Website vertrauen
+
+Unsere Zusicherung beruht darauf, dass Sie dem Code dieser Website vertrauen. Eine Website kann sich ändern, und Browser-Erweiterungen mit Zugriff auf alle Seiten können Inhalte im Tab mitlesen. Wer mit echten Gesundheitsdaten arbeitet, darf sich nicht auf die Zusage eines Werkzeugs verlassen, das nicht von der Praxis oder ihrem IT-Dienstleister freigegeben wurde.
+
+### 2. Es ist in aller Regel nicht zulässig
+
+- **Gesundheitsdaten sind besonders geschützt.** Nach Art. 9 Abs. 1 DSGVO ist ihre Verarbeitung grundsätzlich untersagt und nur in den Ausnahmen des Abs. 2 erlaubt – etwa für die Behandlung selbst. Testen und Ausprobieren ist ein anderer Zweck.
+- **Zweckbindung und Datenminimierung.** Daten dürfen nur für den Zweck verarbeitet werden, für den sie erhoben wurden, und nur so viel wie nötig (Art. 5 Abs. 1 lit. b und c DSGVO). Software muss datenschutzfreundlich getestet werden (Art. 25 DSGVO). Der EuGH hat 2022 entschieden, dass Tests mit Echtdaten nur nach einer strengen Vereinbarkeitsprüfung zulässig sein können – dabei zählt ausdrücklich die Art der Daten (Urteil C-77/21).
+- **Die Datenschutzaufsicht verlangt eine Prüffolge.** Laut der Kurzposition der Bundesbeauftragten für den Datenschutz (BfDI) vom 10.06.2025 sind Software-Tests „keine Ausnahmebereiche“ und so zu gestalten, dass in der Regel keine oder weniger personenbezogene Daten verarbeitet werden als im Echtbetrieb. Echtdaten lassen sich nur in engen Grenzen rechtfertigen – erst wenn synthetische, anonymisierte und pseudonymisierte Daten ausscheiden. Echtdaten ohne Schutzmaßnahmen zum Ausprobieren in ein System zu laden, nennt die BfDI „unzulässig und ungeeignet“. Gerade im Gesundheitswesen ist eine Anonymisierung mitunter gar nicht möglich.
+- **Ärztliche Schweigepflicht.** Wer als Ärztin, Arzt, Praxismitarbeiter oder mitwirkender Dienstleister ein Patientengeheimnis unbefugt offenbart, kann sich nach § 203 StGB strafbar machen. Dieses Risiko entsteht schnell, wenn eine echte GDT-Datei zur Fehlersuche per E-Mail an einen Hersteller, in ein Support-Ticket, in ein Forum oder in ein anderes Online-Werkzeug gelangt.
+
+## Was stattdessen tun?
+
+- **Testdaten erzeugen:** Der [Generator](https://freimoser.github.io/gdt-viewer/) erzeugt normgerechte GDT-Dateien mit fiktiven Patienten.
+- **Beispieldateien nutzen:** Für jede Satzart gibt es eine geprüfte [Beispieldatei](https://freimoser.github.io/gdt-viewer/wissen/beispieldateien.html).
+- **Fehler nachstellen:** Den Aufbau einer problematischen Datei mit erfundenen Werten nachbauen – Längen, Zeichensatz und Felder entscheiden über den Fehler, nicht der echte Patient.
+- **Wenn es ohne Echtdatei nicht geht:** Nur auf freigegebenen Praxisrechnern, vorher mit der oder dem Datenschutzbeauftragten abstimmen, die Datei nicht weitergeben und danach löschen.
+
+## Quellen
+
+- [Datenschutz-Grundverordnung (DSGVO)](https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679), Art. 5, 6 Abs. 4, 9 und 25
+- [§ 203 StGB – Verletzung von Privatgeheimnissen](https://www.gesetze-im-internet.de/stgb/__203.html)
+- [EuGH, Urteil vom 20.10.2022, C-77/21 (Digi)](https://curia.europa.eu/juris/liste.jsf?num=C-77/21) – Weiterverarbeitung zu Testzwecken
+- [BfDI: Kurzposition „Personenbezogene Daten bei Software-Entwicklung und -Tests“](https://www.bfdi.bund.de/DE/Fachthemen/Inhalte/Technik/Kurzposition_Testdaten.html), 10.06.2025
+- [MDN: Content Security Policy](https://developer.mozilla.org/de/docs/Web/HTTP/CSP) – wie Browser die Regeln durchsetzen
+
+Diese Seite erklärt die Rechtslage allgemein und ersetzt keine Rechtsberatung. Für die konkrete Situation in Ihrer Praxis ist Ihre oder Ihr Datenschutzbeauftragte zuständig.
+
+---
+
 Quelle: https://freimoser.github.io/gdt-viewer/wissen/tool.html
 
 # Wie der GDT Viewer hilft
 
 Der **GDT Viewer** ist ein kostenloses, browserbasiertes Werkzeug zum **Lesen und Erzeugen von GDT-Dateien**. Er beschleunigt Debugging, Schulungen und Integrationstests – ohne Installation und ohne dass Dateiinhalte einen Server erreichen.
 
-*Aktualisiert: 27. Oktober 2026 · Open Source · MIT-Lizenz*
+*Aktualisiert: 29. November 2026 · Open Source · MIT-Lizenz*
 
 ## Nutzen auf einen Blick
 
@@ -788,8 +871,9 @@ Prüfen Sie Stichproben der echten Übergabedateien (auf autorisierten Systemen)
 
 ## Datenschutz und Grenzen
 
-- Dateiinhalte werden **nicht** auf einen Anwendungsserver des Tools geladen.
+- Dateiinhalte werden **nicht** auf einen Server geladen; eine Content Security Policy verbietet dem Browser, Daten an fremde Server zu senden – [technische Erklärung und Selbsttest](https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html).
 - GitHub Pages liefert nur die statische Web-App; Ihre Datei bleibt im Tab.
+- **Zum Testen keine echten Patientendaten** verwenden – Gesundheitsdaten (Art. 9 DSGVO) und Schweigepflicht (§ 203 StGB), siehe [rechtliche Hinweise](https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html#keine-echtdaten).
 - Das Tool ersetzt keine zertifizierte Medizinprodukt-Software und keine offizielle GDT-Zertifizierung.
 - Feldbedeutungen decken gängige Kennungen ab, nicht jede herstellerspezifische Erweiterung.
 - Für Produktivdaten gelten Ihre internen IT- und DSGVO-Vorgaben.

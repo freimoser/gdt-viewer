@@ -17,6 +17,7 @@ PAGES = {
     "wissen/feldkennungen.html": ("../", "feldkennungen"),
     "wissen/beispieldateien.html": ("../", "beispieldateien"),
     "wissen/fehler.html": ("../", "fehler"),
+    "wissen/lokale-verarbeitung.html": ("../", "lokal"),
     # Served by GitHub Pages for any unknown path, so it needs absolute links
     "404.html": ("/gdt-viewer/", None),
 }
@@ -41,24 +42,31 @@ CRUMBS = {
     "feldkennungen": "Feldkennungen",
     "beispieldateien": "Beispieldateien",
     "fehler": "Fehler beheben",
+    "lokal": "Lokale Verarbeitung",
 }
 
 CUR = ' aria-current="page"'
 
-NAV_SCRIPT = '''  <script>
-    // Mobile: the link row scrolls sideways – bring the current page's link into view
-    (function () {
-      var nav = document.querySelector(".site-nav");
-      var cur = nav && nav.querySelector("[aria-current]");
-      if (!cur || nav.scrollWidth <= nav.clientWidth) return;
-      var offset = cur.getBoundingClientRect().left - nav.getBoundingClientRect().left;
-      nav.scrollLeft = offset - (nav.clientWidth - cur.offsetWidth) / 2;
-    })();
-  </script>'''
+# Content Security Policy for every page. It makes "nothing leaves the browser" a rule the browser
+# enforces, not just a promise of our code: scripts, styles and data requests may only come from
+# this site, forms cannot be sent anywhere, and no third-party code can load. Inline scripts are
+# not allowed either, which is why the nav helper lives in nav.js.
+CSP = "; ".join([
+    "default-src 'none'",
+    "script-src 'self'",
+    "style-src 'self'",
+    "img-src 'self' data:",
+    "connect-src 'self'",
+    "manifest-src 'self'",
+    "form-action 'none'",
+    "base-uri 'none'",
+    "object-src 'none'",
+])
+CSP_META = f'<meta http-equiv="Content-Security-Policy" content="{CSP}" />'
 
 # Cache busting: references to these files get ?v=<content hash>, so browsers fetch a
 # new copy exactly when the file changed (GitHub Pages caches assets for 10 minutes)
-VERSIONED = ["styles.css", "app.js", "generator.js", "gdt-core.js", "gdt-spec.js"]
+VERSIONED = ["styles.css", "app.js", "generator.js", "gdt-core.js", "gdt-spec.js", "nav.js"]
 ASSET_VERSION = {
     name: hashlib.sha1((root / name).read_bytes()).hexdigest()[:8] for name in VERSIONED
 }
@@ -89,7 +97,15 @@ def header(prefix, current):
       </nav>
     </div>
   </header>
-{NAV_SCRIPT}
+  <div class="privacy-strip">
+    <p class="privacy-strip-inner">
+      <svg class="privacy-strip-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span><a href="{href(prefix, "wissen/lokale-verarbeitung.html")}"><strong>100 % lokal:</strong> Dateien verlassen Ihren Browser nicht</a></span>
+      <span class="privacy-strip-sep" aria-hidden="true">·</span>
+      <span>Zum Testen bitte nur fiktive Daten – <a href="{href(prefix, "wissen/lokale-verarbeitung.html")}#keine-echtdaten">keine echten Patientendaten</a></span>
+    </p>
+  </div>
+  <script src="{href(prefix, "nav.js")}"></script>
   <!-- site-header:end -->'''
 
 def breadcrumb(prefix, current):
@@ -135,8 +151,9 @@ def footer(prefix):
         <div>
           <h2>Hinweise</h2>
           <ul>
+            <li><a href="{href(p, "wissen/lokale-verarbeitung.html")}">Lokale Verarbeitung: Dateien bleiben im Browser</a></li>
+            <li><a href="{href(p, "wissen/lokale-verarbeitung.html")}#keine-echtdaten">Keine echten Patientendaten zum Testen</a></li>
             <li>Kein Medizinprodukt · nur Hilfswerkzeug</li>
-            <li>Dateiinhalte bleiben im Browser</li>
             <li>Open Source · Lizenz: MIT</li>
           </ul>
         </div>
@@ -163,6 +180,10 @@ for rel, (prefix, current) in PAGES.items():
             s = re.sub(r"<!-- breadcrumb:start -->.*?<!-- breadcrumb:end -->", lambda m: breadcrumb(prefix, current), s, flags=re.S)
         else:
             s = re.sub(r'<p class="breadcrumb">.*?</p>', lambda m: breadcrumb(prefix, current), s, count=1, flags=re.S)
+
+    # Security policy right after <meta charset>, before anything it has to govern
+    s = re.sub(r'\s*<meta http-equiv="Content-Security-Policy"[^>]*>', "", s)
+    s = re.sub(r'(<meta charset="UTF-8" />)', lambda m: m.group(1) + "\n  " + CSP_META, s, count=1)
 
     s = ASSET_REF.sub(lambda m: f'{m.group(1)}{m.group(2)}?v={ASSET_VERSION[m.group(2)]}"', s)
 

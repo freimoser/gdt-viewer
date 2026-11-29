@@ -23,6 +23,7 @@ PAGES = [
     ("Wissen", "wissen/feldkennungen.html"),
     ("Wissen", "wissen/beispieldateien.html"),
     ("Wissen", "wissen/fehler.html"),
+    ("Wissen", "wissen/lokale-verarbeitung.html"),
     ("Wissen", "wissen/tool.html"),
 ]
 
@@ -226,7 +227,8 @@ lines = [
     "- Zeichensatz (Feld 9206, nur GDT 2.1): 1 = 7 Bit, 2 = IBM CP437 (Standard, wenn das Feld fehlt), 3 = ISO 8859-1 / Windows-1252. Zeilenende ist immer CR+LF.",
     "- Pflichtfelder in jeder Satzart von GDT 2.1: 8000 (Satzart), 8100 (Satzlänge, 5 Ziffern mit führenden Nullen), 9218 (Version) und 3000 (Patientennummer).",
     "- Der GDT Viewer prüft Dateien nach GDT 2.1: Zeilen- und Satzlängen, Pflichtfelder, Feldlängen sowie Datum (TTMMJJJJ), Uhrzeit (HHMMSS) und Zahlen.",
-    "- Der GDT Viewer ist Open Source (MIT), kein Medizinprodukt und lädt keine Dateiinhalte auf einen Server.",
+    "- Der GDT Viewer ist Open Source (MIT), kein Medizinprodukt und verarbeitet Dateien ausschließlich lokal im Browser; eine Content Security Policy verbietet Datenübertragungen an fremde Server.",
+    "- Echte Patientendaten sollten nicht zum Testen verwendet werden: Gesundheitsdaten (Art. 9 DSGVO), ärztliche Schweigepflicht (§ 203 StGB), BfDI-Kurzposition zu Testdaten vom 10.06.2025.",
     "",
 ]
 sections = {}

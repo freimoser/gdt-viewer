@@ -128,6 +128,15 @@ h1 {
   font-weight: 500;
 }
 
+a.privacy-badge {
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+a.privacy-badge:hover {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
 .privacy-badge .dot {
   width: 0.45rem;
   height: 0.45rem;
@@ -989,6 +998,81 @@ td.col-value {
   font-weight: 650;
 }
 
+/* Privacy strip under the sticky header on every page */
+.privacy-strip {
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.privacy-strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.45rem 1.25rem;
+}
+
+.privacy-strip-icon {
+  flex: none;
+  color: var(--accent-hover);
+}
+
+.privacy-strip a {
+  color: var(--text);
+  text-underline-offset: 2px;
+}
+
+.privacy-strip a strong {
+  color: var(--accent-hover);
+}
+
+.privacy-strip a:hover {
+  color: var(--accent-hover);
+}
+
+.drop-privacy {
+  margin: 1.1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.drop-privacy a,
+.callout a {
+  color: var(--accent-hover);
+  text-underline-offset: 2px;
+}
+
+.callout-warning {
+  background: var(--warning-bg);
+  border-color: color-mix(in srgb, var(--warning) 40%, transparent);
+}
+
+.callout-warning .callout-title {
+  color: var(--warning);
+}
+
+.test-data-warning {
+  margin: 1rem 0 0;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--bg-soft);
+  font-family: var(--mono);
+  font-size: 0.8em;
+  text-align: center;
+  color: var(--text);
+}
+
 .callout {
   margin: 1.25rem 0;
   padding: 1rem 1.1rem;
@@ -1375,6 +1459,14 @@ td.col-value {
 
   .cell-prefix {
     display: inline;
+  }
+
+  .privacy-strip-inner {
+    padding: 0.45rem 1rem;
+  }
+
+  .privacy-strip-sep {
+    display: none;
   }
 
   .issue {

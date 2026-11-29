@@ -107,9 +107,15 @@ Die Sitemap muss in der Google Search Console und den Bing Webmaster Tools einge
 - Hosting: GitHub Pages
 - Lizenz: **MIT**
 
+## Datenschutz: lokale Verarbeitung
+
+- Dateien werden mit der File-API ausschließlich im Browser-Tab gelesen; es gibt kein Backend und keinen Upload.
+- Jede Seite setzt eine **Content Security Policy** (`connect-src 'self'`, `img-src 'self' data:`, `script-src 'self'`, `form-action 'none'`, `default-src 'none'`) – der Browser blockiert jeden Versuch, Daten an fremde Server zu senden. Keine Inline-Skripte, keine Cookies, kein Local Storage, kein Tracking.
+- Erklärung und Selbsttest: [Lokale Verarbeitung](https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html)
+
 ## Hinweis
 
-GDT-Dateien können Patientendaten enthalten. Nur mit freigegebenen bzw. fiktiven Daten arbeiten. Dieses Tool ist **kein Medizinprodukt**.
+**Zum Testen keine echten Patientendaten verwenden.** Patientendaten sind Gesundheitsdaten (Art. 9 DSGVO) und unterliegen der ärztlichen Schweigepflicht (§ 203 StGB); laut [BfDI-Kurzposition vom 10.06.2025](https://www.bfdi.bund.de/DE/Fachthemen/Inhalte/Technik/Kurzposition_Testdaten.html) sind Echtdaten für Tests nur in engen Grenzen zu rechtfertigen. Für Tests den Generator oder die Beispieldateien nutzen. Dieses Tool ist **kein Medizinprodukt**.
 
 ## Repository
 
