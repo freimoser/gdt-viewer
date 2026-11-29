@@ -153,7 +153,7 @@
       "name": "Wie öffne ich eine GDT-Datei online?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ziehen Sie die .gdt- oder .txt-Datei in das Feld oben oder klicken Sie auf „Datei wählen“. Der GDT Viewer zeigt jede Zeile mit Feldkennung, Bedeutung und Inhalt sowie eine Zusammenfassung mit Patient, Geburtsdatum, Untersuchungsdatum, Satzart und GDT-Version."
+        "text": "Ziehen Sie die GDT-Datei (z. B. .gdt, .001 oder .txt) in das Feld oben oder klicken Sie auf „Datei wählen“. Der GDT Viewer zeigt jede Zeile mit Feldkennung, Bedeutung und Inhalt sowie eine Zusammenfassung mit Patient, Geburtsdatum, Untersuchungsdatum, Satzart und GDT-Version."
       }
     },
     {
@@ -182,6 +182,22 @@
     },
     {
       "@type": "Question",
+      "name": "Mit welchem Programm kann ich eine GDT-Datei öffnen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GDT-Dateien sind reiner Text und lassen sich mit jedem Texteditor öffnen, unter Windows etwa mit dem Editor, unter macOS mit TextEdit. Umlaute erscheinen dort oft falsch, weil GDT 2.1 standardmäßig den Zeichensatz IBM CP437 verwendet. Der GDT Viewer läuft in jedem aktuellen Browser, erkennt den Zeichensatz automatisch und erklärt jedes Feld."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie prüfe ich, ob eine GDT-Datei korrekt ist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Öffnen Sie die Datei im GDT Viewer. Er prüft sie automatisch nach der GDT-2.1-Spezifikation: Zeilen- und Satzlängen in Byte, CR+LF-Zeilenenden, Pflichtfelder je Satzart, Feldlängen sowie Datums-, Uhrzeit- und Zahlenformate. Jeder Fehler erscheint mit Zeilennummer und Sprunglink zur Zeile. Dateien nach GDT 3.x zeigt der Viewer an, prüft sie aber nur grundlegend."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Wie erzeuge ich GDT-Testdaten?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -199,7 +215,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=c0538b08" />
+  <link rel="stylesheet" href="styles.css?v=789b0029" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
@@ -263,9 +279,9 @@
             </svg>
           </div>
           <h2 id="drop-title" class="drop-title">GDT-Datei hierher ziehen</h2>
-          <p id="drop-sub" class="drop-sub">oder klicken zum Auswählen · .gdt / .txt</p>
+          <p id="drop-sub" class="drop-sub">oder klicken zum Auswählen · .gdt, .001 … oder .txt</p>
           <button type="button" class="btn btn-primary btn-lg" id="browseBtn">Datei wählen</button>
-          <input type="file" id="fileInput" accept=".gdt,.txt,text/plain" hidden />
+          <input type="file" id="fileInput" aria-label="GDT-Datei auswählen" hidden />
           <p class="drop-privacy">
             Die Datei wird nur in Ihrem Browser gelesen und nicht hochgeladen.
             <a href="wissen/lokale-verarbeitung.html">So funktioniert das</a>
@@ -313,7 +329,7 @@
           <span id="fileInfo" class="muted"></span>
         </div>
         <div class="toolbar-actions">
-          <label class="toggle">
+          <label class="toggle" for="showRaw">
             <input type="checkbox" id="showRaw" aria-controls="raw" />
             Rohtext anzeigen
           </label>
@@ -389,7 +405,7 @@
         <h2 id="faq-title">Häufige Fragen zum GDT Viewer</h2>
           <details>
             <summary>Wie öffne ich eine GDT-Datei online?</summary>
-            <p>Ziehen Sie die .gdt- oder .txt-Datei in das Feld oben oder klicken Sie auf „Datei wählen“. Der GDT Viewer zeigt jede Zeile mit Feldkennung, Bedeutung und Inhalt sowie eine Zusammenfassung mit Patient, Geburtsdatum, Untersuchungsdatum, Satzart und GDT-Version.</p>
+            <p>Ziehen Sie die GDT-Datei (z. B. .gdt, .001 oder .txt) in das Feld oben oder klicken Sie auf „Datei wählen“. Der GDT Viewer zeigt jede Zeile mit Feldkennung, Bedeutung und Inhalt sowie eine Zusammenfassung mit Patient, Geburtsdatum, Untersuchungsdatum, Satzart und GDT-Version.</p>
           </details>
           <details>
             <summary>Werden meine GDT-Dateien auf einen Server hochgeladen?</summary>
@@ -402,6 +418,14 @@
           <details>
             <summary>Welcher Zeichensatz wird erkannt?</summary>
             <p>Der Viewer wertet Feld 9206 aus: 1 = 7 Bit (DIN 66003), 2 = IBM CP437, 3 = ISO 8859-1 / Windows-1252. Fehlt das Feld, erkennt er den Zeichensatz an den Umlauten und nimmt sonst CP437 an, den Standard laut GDT 2.1. UTF-8-Dateien werden automatisch erkannt. Der verwendete Zeichensatz steht über der Tabelle.</p>
+          </details>
+          <details>
+            <summary>Mit welchem Programm kann ich eine GDT-Datei öffnen?</summary>
+            <p>GDT-Dateien sind reiner Text und lassen sich mit jedem Texteditor öffnen, unter Windows etwa mit dem Editor, unter macOS mit TextEdit. Umlaute erscheinen dort oft falsch, weil GDT 2.1 standardmäßig den Zeichensatz IBM CP437 verwendet. Der GDT Viewer läuft in jedem aktuellen Browser, erkennt den Zeichensatz automatisch und erklärt jedes Feld.</p>
+          </details>
+          <details>
+            <summary>Wie prüfe ich, ob eine GDT-Datei korrekt ist?</summary>
+            <p>Öffnen Sie die Datei im GDT Viewer. Er prüft sie automatisch nach der GDT-2.1-Spezifikation: Zeilen- und Satzlängen in Byte, CR+LF-Zeilenenden, Pflichtfelder je Satzart, Feldlängen sowie Datums-, Uhrzeit- und Zahlenformate. Jeder Fehler erscheint mit Zeilennummer und Sprunglink zur Zeile. Dateien nach GDT 3.x zeigt der Viewer an, prüft sie aber nur grundlegend.</p>
           </details>
           <details>
             <summary>Wie erzeuge ich GDT-Testdaten?</summary>
@@ -456,6 +480,6 @@
   <script src="gdt-spec.js?v=4ca9e09c"></script>
   <script src="gdt-core.js?v=16e67928"></script>
   <script src="generator.js?v=3c307b2b"></script>
-  <script src="app.js?v=b428d7c2"></script>
+  <script src="app.js?v=65427810"></script>
 </body>
 </html>

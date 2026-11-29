@@ -449,7 +449,8 @@ if (downloadBtn) {
   downloadBtn.addEventListener("click", () => {
     if (!lastBytes) return;
     // Loaded files are saved byte for byte, so the download is identical to the original
-    downloadBytes(lastFileName.endsWith(".gdt") ? lastFileName : `${lastFileName}.gdt`, lastBytes);
+    // keep GDT names such as EDV1EKG1.GDT or the counting extensions .001, .002 …
+    downloadBytes(/\.(gdt|\d{3})$/i.test(lastFileName) ? lastFileName : `${lastFileName}.gdt`, lastBytes);
   });
 }
 

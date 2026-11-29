@@ -172,7 +172,7 @@
 }
   </script>
   <!-- seo-ld:end -->
-  <link rel="stylesheet" href="../styles.css?v=c0538b08" />
+  <link rel="stylesheet" href="../styles.css?v=789b0029" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
@@ -243,7 +243,7 @@
       "name": "Wer gibt den GDT-Standard heraus?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Der Qualitätsring Medizinische Software e.V. (QMS). Er verabschiedet die Spezifikationen der GDT-Schnittstelle und entwickelt Standards der xDT-Familie weiter."
+        "text": "Herausgeber ist der Qualitätsring Medizinische Software e.V. (QMS). Er verabschiedet die GDT-Schnittstellenbeschreibung – verbreitet sind die Versionen 2.1 und 3.x – und entwickelt Standards der xDT-Familie weiter. Verwandte Formate dieser Familie sind BDT (Behandlungsdatentransfer) und LDT (Labordatentransfer), die denselben Zeilenaufbau verwenden."
       }
     },
     {
@@ -251,7 +251,23 @@
       "name": "Funktioniert GDT auch im Krankenhaus mit HL7?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, über einen HL7-GDT-Konverter. Er übersetzt zwischen den GDT-Dateien des Geräts und den HL7-Nachrichten des Krankenhausinformationssystems."
+        "text": "Ja, über einen HL7-GDT-Konverter. Krankenhausinformationssysteme tauschen Daten meist als HL7-Nachrichten aus, viele Untersuchungsgeräte dagegen über GDT-Dateien. Der Konverter übersetzt in beide Richtungen: Ein Untersuchungsauftrag wird typischerweise zu einer GDT-Datei mit Satzart 6302, das Ergebnis des Geräts (Satzart 6310) wieder zu einer HL7-Nachricht."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist GDT dasselbe wie HL7 oder FHIR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. GDT ist ein dateibasiertes Format der xDT-Familie für den Austausch zwischen Praxissoftware und Medizingeräten im deutschsprachigen Raum. HL7 v2 und FHIR sind internationale, meist netzwerkbasierte Standards, die vor allem Krankenhäuser und vernetzte Systeme verwenden. Wo beide Welten aufeinandertreffen, übersetzen HL7-GDT-Konverter zwischen den Formaten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Dateiendung hat GDT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Laut Spezifikation besteht der Dateiname aus höchstens vier Zeichen für den Empfänger und vier für den Sender, gefolgt von der festen Endung .GDT (z. B. EDV1EKG1.GDT) oder einer hochzählenden Nummer ab .001. Ordner und Kürzel werden in Praxissoftware und Gerät gleich eingestellt."
       }
     }
   ]
@@ -318,7 +334,7 @@
         <li><a href="#aufbau">Dateiaufbau</a></li>
         <li><a href="#satzarten">Satzarten</a></li>
         <li><a href="#felder">Wichtige Feldkennungen</a></li>
-        <li><a href="#versionen">GDT 2.1 vs. 3.x</a></li>
+        <li><a href="#versionen">Unterschied GDT 2.1 und 3.x</a></li>
         <li><a href="#faq">Häufige Fragen</a></li>
       </ol>
     </nav>
@@ -359,6 +375,7 @@
       </div>
 
       <h2 id="aufbau">Wie ist eine GDT-Datei aufgebaut?</h2>
+      <p class="answer">Eine GDT-Datei ist eine reine Textdatei aus einem oder mehreren Sätzen; jeder Satz beginnt mit der Satzart in Feld <code>8000</code>. Jede Zeile ist ein Feld: drei Ziffern Zeilenlänge in Byte (inklusive CR+LF), vier Ziffern Feldkennung, danach der Inhalt. Beispiel: <code>0193101Mustermann</code> – Länge 19 (3 + 4 + 10 + 2), Feld 3101 (Name), Inhalt „Mustermann“.</p>
       <p>Eine GDT-Datei enthält einen oder mehrere <strong>Sätze</strong>. Jeder Satz besteht aus Feldern, jedes Feld ist eine Zeile:</p>
       <pre tabindex="0">01380006301
 014810000357
@@ -485,7 +502,8 @@
         </table>
       </div>
 
-      <h2 id="versionen">GDT 2.1 vs. GDT 3.0 / 3.1</h2>
+      <h2 id="versionen">Was ist der Unterschied zwischen GDT 2.1 und GDT 3.x?</h2>
+      <p class="answer">GDT 2.1 trägt in Feld 9218 die Version 02.10, gibt die Satzlänge in Feld 8100 an und den Zeichensatz in Feld 9206. GDT 3.0 und 3.1 (Version 03.00 bzw. 03.10) nutzen für die Satzlänge Feld 8004, führen Feld 9206 nicht und erlauben variablere Feldlängen sowie zusätzliche Kontaktdaten. Der Zeilenaufbau aus Länge, Feldkennung und Inhalt bleibt gleich.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle: GDT 2.1 vs. GDT 3.0 / 3.1">
         <table>
           <thead>
@@ -534,11 +552,11 @@
       <div class="faq">
         <details>
           <summary>Ist GDT dasselbe wie HL7 oder FHIR?</summary>
-          <p>Nein. HL7/FHIR sind breitere (oft netzwerkbasierte) Interoperabilitätsstandards. GDT ist ein spezifisches, dateibasiertes Format im deutschsprachigen Praxis-/Geräte-Kontext.</p>
+          <p>Nein. GDT ist ein dateibasiertes Format der xDT-Familie für den Austausch zwischen Praxissoftware und Medizingeräten im deutschsprachigen Raum. HL7 v2 und FHIR sind internationale, meist netzwerkbasierte Standards, die vor allem Krankenhäuser und vernetzte Systeme verwenden. Wo beide Welten aufeinandertreffen, übersetzen HL7-GDT-Konverter zwischen den Formaten.</p>
         </details>
         <details>
           <summary>Welche Dateiendung hat GDT?</summary>
-          <p>Häufig <code>.gdt</code>, manchmal auch <code>.txt</code> oder herstellerspezifische Namen im Import-/Exportordner.</p>
+          <p>Laut Spezifikation besteht der Dateiname aus höchstens vier Zeichen für den Empfänger und vier für den Sender, gefolgt von der festen Endung <code>.GDT</code> (z. B. <code>EDV1EKG1.GDT</code>) oder einer hochzählenden Nummer ab <code>.001</code>. Ordner und Kürzel werden in Praxissoftware und Gerät gleich eingestellt – <a href="anbindung.html">mehr zur Anbindung</a>.</p>
         </details>
         <details>
           <summary>Enthalten GDT-Dateien Patientendaten?</summary>
@@ -562,11 +580,11 @@
         </details>
         <details>
           <summary>Wer gibt den GDT-Standard heraus?</summary>
-          <p>Der Qualitätsring Medizinische Software e.V. (QMS). Er verabschiedet die Spezifikationen der GDT-Schnittstelle und entwickelt Standards der xDT-Familie weiter.</p>
+          <p>Herausgeber ist der Qualitätsring Medizinische Software e.V. (QMS). Er verabschiedet die GDT-Schnittstellenbeschreibung – verbreitet sind die Versionen 2.1 und 3.x – und entwickelt Standards der xDT-Familie weiter. Verwandte Formate dieser Familie sind BDT (Behandlungsdatentransfer) und LDT (Labordatentransfer), die denselben Zeilenaufbau verwenden.</p>
         </details>
         <details>
           <summary>Funktioniert GDT auch im Krankenhaus mit HL7?</summary>
-          <p>Ja, über einen HL7-GDT-Konverter. Er übersetzt zwischen den GDT-Dateien des Geräts und den HL7-Nachrichten des Krankenhausinformationssystems.</p>
+          <p>Ja, über einen HL7-GDT-Konverter. Krankenhausinformationssysteme tauschen Daten meist als HL7-Nachrichten aus, viele Untersuchungsgeräte dagegen über GDT-Dateien. Der Konverter übersetzt in beide Richtungen: Ein Untersuchungsauftrag wird typischerweise zu einer GDT-Datei mit Satzart 6302, das Ergebnis des Geräts (Satzart 6310) wieder zu einer HL7-Nachricht.</p>
         </details>
       </div>
 

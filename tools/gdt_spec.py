@@ -217,6 +217,50 @@ sa_rows = "\n".join(
     f'<td>{", ".join(f"<code>{m}</code>" for m in s["mandatory"])}</td></tr>'
     for sid, s in SATZARTEN.items()
 )
+
+# Self-contained answers per record type and for the most searched fields (citable passages)
+def code_list(ids):
+    ids = [f"<code>{i}</code>" for i in ids]
+    return ", ".join(ids[:-1]) + " und " + ids[-1] if len(ids) > 1 else ids[0]
+
+def sa_answer(sid, sa):
+    sender, receiver = sa["direction"].split(" → ")
+    reply = ("" if sid == "6300" else " Eine Antwort ist nicht vorgesehen.")
+    return (f"Satzart <code>{sid}</code> bedeutet „{esc(sa['name'])}“ und wird {'von der Praxissoftware' if sender == 'Praxissoftware' else 'vom ' + sender} "
+            f"an {'die' if receiver == 'Praxissoftware' else 'das'} {receiver} gesendet. {esc(sa['purpose'])} "
+            f"Pflichtfelder sind {code_list(sa['mandatory'])}.{reply}")
+
+sa_sections = "\n".join(
+    f'      <h3 id="was-ist-{sid}">Was ist Satzart {sid}?</h3>\n      <p class="answer">{sa_answer(sid, sa)}</p>'
+    for sid, sa in SATZARTEN.items()
+)
+
+KEY_FIELDS = ["3000", "3101", "3102", "3103", "3110", "6200", "6201", "6220", "8000", "8100",
+              "8315", "8316", "8402", "8410", "8420", "9206", "9218"]
+TYPE_WORDS = {"alnum": "Text", "num": "Ziffern", "datum": "Datum im Format TTMMJJJJ",
+              "zeit": "Uhrzeit im Format HHMMSS", "float": "Zahl mit Punkt als Dezimaltrennzeichen"}
+
+def len_words(length):
+    if length.startswith("<="):
+        return f"höchstens {length[2:]} Zeichen"
+    if length.isdigit():
+        return f"genau {length} Zeichen"
+    return "variable Länge"
+
+def field_answer(fid):
+    label, length, ftype = FIELDS[fid][0], FIELDS[fid][1], FIELDS[fid][2]
+    req = [sid for sid, sa in SATZARTEN.items() if fid in sa["mandatory"]]
+    if len(req) == len(SATZARTEN):
+        req_txt = "Pflicht in jeder Satzart."
+    elif req:
+        req_txt = f"Pflicht in Satzart{'en' if len(req) > 1 else ''} {code_list(req)}."
+    else:
+        req_txt = "Optional."
+    return (f'<dt id="kurz-{fid}">Feldkennung {fid}</dt>\n        <dd>Feld <code>{fid}</code> enthält in GDT 2.1: {esc(label)}. '
+            f"Format: {TYPE_WORDS.get(ftype, 'Text')}, {len_words(length)}. {req_txt}</dd>")
+
+key_fields_dl = "\n        ".join(field_answer(f) for f in KEY_FIELDS)
+
 generated = f'''<!-- spec-tables:start -->
       <h2 id="satzarten">Satzarten (Feld 8000)</h2>
       <p>Jeder Satz beginnt mit Feld <code>8000</code>. Nur <code>6300</code> verlangt eine Antwort (<code>6301</code>); alle anderen Satzarten werden ohne Rückmeldung übermittelt.</p>
@@ -230,6 +274,14 @@ generated = f'''<!-- spec-tables:start -->
           </tbody>
         </table>
       </div>
+
+{sa_sections}
+
+      <h2 id="wichtige-felder">Die wichtigsten Feldkennungen kurz erklärt</h2>
+      <p>Die Felder, nach denen bei GDT am häufigsten gefragt wird – jeweils mit Inhalt, Format und ob sie Pflicht sind:</p>
+      <dl class="field-answers">
+        {key_fields_dl}
+      </dl>
 
 {chr(10).join(blocks)}
 

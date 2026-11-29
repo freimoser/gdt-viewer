@@ -221,6 +221,8 @@ lines = [
     "",
     "Herausgeber und Autor: S. Thomas Freimoser (Impressum: https://freimoser.de/impressum/). Quellcode: https://github.com/freimoser/gdt-viewer",
     "",
+    "Stand: " + max(re.findall(r"<lastmod>([0-9-]+)</lastmod>", (root / "sitemap.xml").read_text(encoding="utf-8"))),
+    "",
     "Begriffsklärung: Gemeint ist GDT = Gerätedatentransfer, die vom Qualitätsring Medizinische Software e.V. (QMS) herausgegebene Schnittstelle der xDT-Familie – nicht die Gesellschaft für Naturfotografie (GDT) oder die Global Descriptor Table (x86).",
     "",
     "Wichtige Fakten:",

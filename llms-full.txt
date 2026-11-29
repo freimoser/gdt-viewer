@@ -46,7 +46,7 @@ Geprüft werden Zeilen- und Satzlängen, Pflichtfelder, Feldlängen, Datums- und
 
 ### Wie öffne ich eine GDT-Datei online?
 
-Ziehen Sie die .gdt- oder .txt-Datei in das Feld oben oder klicken Sie auf „Datei wählen“. Der GDT Viewer zeigt jede Zeile mit Feldkennung, Bedeutung und Inhalt sowie eine Zusammenfassung mit Patient, Geburtsdatum, Untersuchungsdatum, Satzart und GDT-Version.
+Ziehen Sie die GDT-Datei (z. B. .gdt, .001 oder .txt) in das Feld oben oder klicken Sie auf „Datei wählen“. Der GDT Viewer zeigt jede Zeile mit Feldkennung, Bedeutung und Inhalt sowie eine Zusammenfassung mit Patient, Geburtsdatum, Untersuchungsdatum, Satzart und GDT-Version.
 
 ### Werden meine GDT-Dateien auf einen Server hochgeladen?
 
@@ -59,6 +59,14 @@ Der Viewer liest GDT 2.x und GDT 3.x – Zeilen mit dreistelliger Längenangabe 
 ### Welcher Zeichensatz wird erkannt?
 
 Der Viewer wertet Feld 9206 aus: 1 = 7 Bit (DIN 66003), 2 = IBM CP437, 3 = ISO 8859-1 / Windows-1252. Fehlt das Feld, erkennt er den Zeichensatz an den Umlauten und nimmt sonst CP437 an, den Standard laut GDT 2.1. UTF-8-Dateien werden automatisch erkannt. Der verwendete Zeichensatz steht über der Tabelle.
+
+### Mit welchem Programm kann ich eine GDT-Datei öffnen?
+
+GDT-Dateien sind reiner Text und lassen sich mit jedem Texteditor öffnen, unter Windows etwa mit dem Editor, unter macOS mit TextEdit. Umlaute erscheinen dort oft falsch, weil GDT 2.1 standardmäßig den Zeichensatz IBM CP437 verwendet. Der GDT Viewer läuft in jedem aktuellen Browser, erkennt den Zeichensatz automatisch und erklärt jedes Feld.
+
+### Wie prüfe ich, ob eine GDT-Datei korrekt ist?
+
+Öffnen Sie die Datei im GDT Viewer. Er prüft sie automatisch nach der GDT-2.1-Spezifikation: Zeilen- und Satzlängen in Byte, CR+LF-Zeilenenden, Pflichtfelder je Satzart, Feldlängen sowie Datums-, Uhrzeit- und Zahlenformate. Jeder Fehler erscheint mit Zeilennummer und Sprunglink zur Zeile. Dateien nach GDT 3.x zeigt der Viewer an, prüft sie aber nur grundlegend.
 
 ### Wie erzeuge ich GDT-Testdaten?
 
@@ -128,6 +136,8 @@ GDT = **Datei + feste Feldkennungen** für Patienten und Untersuchungen, ausgeta
 
 ## Wie ist eine GDT-Datei aufgebaut?
 
+Eine GDT-Datei ist eine reine Textdatei aus einem oder mehreren Sätzen; jeder Satz beginnt mit der Satzart in Feld `8000`. Jede Zeile ist ein Feld: drei Ziffern Zeilenlänge in Byte (inklusive CR+LF), vier Ziffern Feldkennung, danach der Inhalt. Beispiel: `0193101Mustermann` – Länge 19 (3 + 4 + 10 + 2), Feld 3101 (Name), Inhalt „Mustermann“.
+
 Eine GDT-Datei enthält einen oder mehrere **Sätze**. Jeder Satz besteht aus Feldern, jedes Feld ist eine Zeile:
 
 ```
@@ -181,7 +191,9 @@ Die Satzart steht im Feld `8000` und bestimmt den Zweck des Datensatzes:
 | `8410` / `8420` | Testkennung / Messwert |
 | `6200` | Tag der Untersuchung (GDT 2.1: TTMMJJJJ; 3.x-Exporte teils JJJJMMTT) |
 
-## GDT 2.1 vs. GDT 3.0 / 3.1
+## Was ist der Unterschied zwischen GDT 2.1 und GDT 3.x?
+
+GDT 2.1 trägt in Feld 9218 die Version 02.10, gibt die Satzlänge in Feld 8100 an und den Zeichensatz in Feld 9206. GDT 3.0 und 3.1 (Version 03.00 bzw. 03.10) nutzen für die Satzlänge Feld 8004, führen Feld 9206 nicht und erlauben variablere Feldlängen sowie zusätzliche Kontaktdaten. Der Zeilenaufbau aus Länge, Feldkennung und Inhalt bleibt gleich.
 
 | Aspekt | GDT 2.1 | GDT 3.0 / 3.1 |
 |---|---|---|
@@ -197,11 +209,11 @@ Details zur praktischen Dateiübergabe finden Sie unter [GDT-Anbindung](https://
 
 ### Ist GDT dasselbe wie HL7 oder FHIR?
 
-Nein. HL7/FHIR sind breitere (oft netzwerkbasierte) Interoperabilitätsstandards. GDT ist ein spezifisches, dateibasiertes Format im deutschsprachigen Praxis-/Geräte-Kontext.
+Nein. GDT ist ein dateibasiertes Format der xDT-Familie für den Austausch zwischen Praxissoftware und Medizingeräten im deutschsprachigen Raum. HL7 v2 und FHIR sind internationale, meist netzwerkbasierte Standards, die vor allem Krankenhäuser und vernetzte Systeme verwenden. Wo beide Welten aufeinandertreffen, übersetzen HL7-GDT-Konverter zwischen den Formaten.
 
 ### Welche Dateiendung hat GDT?
 
-Häufig `.gdt`, manchmal auch `.txt` oder herstellerspezifische Namen im Import-/Exportordner.
+Laut Spezifikation besteht der Dateiname aus höchstens vier Zeichen für den Empfänger und vier für den Sender, gefolgt von der festen Endung `.GDT` (z. B. `EDV1EKG1.GDT`) oder einer hochzählenden Nummer ab `.001`. Ordner und Kürzel werden in Praxissoftware und Gerät gleich eingestellt – [mehr zur Anbindung](https://freimoser.github.io/gdt-viewer/wissen/anbindung.html).
 
 ### Enthalten GDT-Dateien Patientendaten?
 
@@ -225,11 +237,11 @@ Ja, GDT ist reiner Text. Umlaute erscheinen aber oft falsch, wenn die Datei im Z
 
 ### Wer gibt den GDT-Standard heraus?
 
-Der Qualitätsring Medizinische Software e.V. (QMS). Er verabschiedet die Spezifikationen der GDT-Schnittstelle und entwickelt Standards der xDT-Familie weiter.
+Herausgeber ist der Qualitätsring Medizinische Software e.V. (QMS). Er verabschiedet die GDT-Schnittstellenbeschreibung – verbreitet sind die Versionen 2.1 und 3.x – und entwickelt Standards der xDT-Familie weiter. Verwandte Formate dieser Familie sind BDT (Behandlungsdatentransfer) und LDT (Labordatentransfer), die denselben Zeilenaufbau verwenden.
 
 ### Funktioniert GDT auch im Krankenhaus mit HL7?
 
-Ja, über einen HL7-GDT-Konverter. Er übersetzt zwischen den GDT-Dateien des Geräts und den HL7-Nachrichten des Krankenhausinformationssystems.
+Ja, über einen HL7-GDT-Konverter. Krankenhausinformationssysteme tauschen Daten meist als HL7-Nachrichten aus, viele Untersuchungsgeräte dagegen über GDT-Dateien. Der Konverter übersetzt in beide Richtungen: Ein Untersuchungsauftrag wird typischerweise zu einer GDT-Datei mit Satzart 6302, das Ergebnis des Geräts (Satzart 6310) wieder zu einer HL7-Nachricht.
 
 ## Quellen
 
@@ -247,7 +259,9 @@ Die **GDT-Anbindung** verbindet Praxisverwaltungssystem (PVS) und medizinisches 
 
 *Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 29. November 2026 · Für Praxis-IT und Integratoren in Deutschland*
 
-## Grundprinzip der GDT-Schnittstelle
+## Wie funktioniert eine GDT-Anbindung?
+
+Eine GDT-Anbindung verbindet Praxissoftware (PVS) und Medizingerät über Dateien statt über eine Netzwerk-API. Beide Programme kennen einen gemeinsamen Übergabeordner: Die Praxissoftware schreibt dort eine GDT-Datei mit den Patientendaten und startet meist das Geräteprogramm; das Gerät schreibt nach der Untersuchung eine Ergebnisdatei zurück, die die Praxissoftware einliest.
 
 Im Gegensatz zu vielen Cloud-APIs ist GDT in der Praxis meist **ordnerbasiert**: Beide Systeme kennen dieselben Pfade (oder getrennte Import-/Exportordner). Die Kommunikation läuft über **Schreiben und Lesen von GDT-Dateien**, oft gekoppelt mit dem Start eines externen Programms aus dem PVS heraus.
 
@@ -255,7 +269,9 @@ Im Gegensatz zu vielen Cloud-APIs ist GDT in der Praxis meist **ordnerbasiert**:
 
 PVS legt Anforderungsdatei ab → Gerät/Modul startet und liest → Messung → Ergebnisdatei wird geschrieben → PVS importiert zurück in die Karteikarte.
 
-## Typischer Ablauf (Anforderung → Ergebnis)
+## Wie läuft ein GDT-Datenaustausch ab?
+
+Ein GDT-Datenaustausch läuft in fünf Schritten: Patient in der Praxissoftware auswählen, Anforderungsdatei schreiben (meist Satzart `6302` mit Patientennummer, Name und Geburtsdatum), Geräteprogramm starten, Untersuchung durchführen und Ergebnisdatei schreiben (Satzart `6310` mit Kennfeld `8402`), dann das Ergebnis importieren und über die Patientennummer in Feld `3000` zuordnen.
 
 1. **Patient im PVS auswählen** und externes Modul / Gerät aufrufen.
 2. Das PVS erzeugt eine GDT-Datei – oft [Satzart](https://freimoser.github.io/gdt-viewer/wissen/was-ist-gdt.html#satzarten) `6302` (Untersuchungsanforderung) mit Patientenfeldern (`3000`, `3101`, …).
@@ -315,7 +331,7 @@ Quelle: https://freimoser.github.io/gdt-viewer/wissen/tutorial.html
 
 In etwa 15 Minuten verstehen Sie, wie eine **GDT-Datei** aussieht, welche Felder wichtig sind und wie Sie mit dem kostenlosen **GDT Viewer** sicher üben – ohne Installation und ohne Server-Upload.
 
-*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 5. November 2026 · Niveau: Einsteiger · Voraussetzungen: Browser*
+*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 29. November 2026 · Niveau: Einsteiger · Voraussetzungen: Browser*
 
 **Datenschutz zuerst**
 
@@ -357,7 +373,7 @@ Aktivieren Sie **Rohtext anzeigen**, um die Originalzeilen zu sehen – so erken
 ## Schritt 4: Eigene GDT-Datei laden
 
 1. Datei per Drag & Drop auf die Fläche ziehen oder „Datei wählen“.
-2. Formate: typisch `.gdt` oder `.txt`.
+2. Dateinamen: typisch `.gdt`, hochzählend `.001`, `.002` … oder `.txt`.
 3. Prüfen: Stimmen Patient und Messwerte mit der Erwartung überein?
 4. Bei Importproblemen im PVS: Version, Satzart und Patienten-ID notieren.
 
@@ -389,7 +405,7 @@ Quelle: https://freimoser.github.io/gdt-viewer/wissen/feldkennungen.html
 
 Jede Zeile einer GDT-Datei beginnt mit einer **vierstelligen Feldkennung**, die festlegt, was die Zeile enthält. Hier stehen alle Feldkennungen und Satzarten der GDT-Schnittstelle in Version 2.1 mit Bedeutung, erlaubter Länge, Format und Beispiel – direkt aus der offiziellen Schnittstellenbeschreibung.
 
-*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 5. November 2026 · Quelle: GDT-Schnittstellenbeschreibung 2.1 (QMS)*
+*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 29. November 2026 · Quelle: GDT-Schnittstellenbeschreibung 2.1 (QMS)*
 
 ## So liest man eine GDT-Zeile
 
@@ -414,6 +430,32 @@ Jeder Satz beginnt mit Feld `8000`. Nur `6300` verlangt eine Antwort (`6301`); a
 | `6302` | Neue Untersuchung anfordern | Praxissoftware → Gerät | `8000`, `8100`, `9218`, `3000`, `3101`, `3102`, `3103` |
 | `6310` | Daten einer Untersuchung übermitteln | Gerät → Praxissoftware | `8000`, `8100`, `9218`, `3000`, `8402` |
 | `6311` | Daten einer Untersuchung zeigen | Praxissoftware → Gerät | `8000`, `8100`, `9218`, `3000` |
+
+### Was ist Satzart 6300?
+
+Satzart `6300` bedeutet „Stammdaten anfordern“ und wird vom Gerät an die Praxissoftware gesendet. Das Gerät fordert die Stammdaten eines Patienten an; die Antwort ist Satzart 6301. Pflichtfelder sind `8000`, `8100`, `9218` und `3000`.
+
+### Was ist Satzart 6301?
+
+Satzart `6301` bedeutet „Stammdaten übermitteln“ und wird von der Praxissoftware an das Gerät gesendet. Die Praxissoftware übergibt die Patientenstammdaten an das Gerät. Pflichtfelder sind `8000`, `8100`, `9218`, `3000`, `3101`, `3102` und `3103`. Eine Antwort ist nicht vorgesehen.
+
+### Was ist Satzart 6302?
+
+Satzart `6302` bedeutet „Neue Untersuchung anfordern“ und wird von der Praxissoftware an das Gerät gesendet. Die Praxissoftware beauftragt eine Untersuchung und übergibt dazu die Patientendaten. Pflichtfelder sind `8000`, `8100`, `9218`, `3000`, `3101`, `3102` und `3103`. Eine Antwort ist nicht vorgesehen.
+
+### Was ist Satzart 6310?
+
+Satzart `6310` bedeutet „Daten einer Untersuchung übermitteln“ und wird vom Gerät an die Praxissoftware gesendet. Das Gerät liefert Messwerte, Befunde und Dateiverweise an die Praxissoftware zurück. Pflichtfelder sind `8000`, `8100`, `9218`, `3000` und `8402`. Eine Antwort ist nicht vorgesehen.
+
+### Was ist Satzart 6311?
+
+Satzart `6311` bedeutet „Daten einer Untersuchung zeigen“ und wird von der Praxissoftware an das Gerät gesendet. Die Praxissoftware bittet das Gerät, eine bereits durchgeführte Untersuchung anzuzeigen. Pflichtfelder sind `8000`, `8100`, `9218` und `3000`. Eine Antwort ist nicht vorgesehen.
+
+## Die wichtigsten Feldkennungen kurz erklärt
+
+Die Felder, nach denen bei GDT am häufigsten gefragt wird – jeweils mit Inhalt, Format und ob sie Pflicht sind:
+
+Feldkennung 3000 Feld `3000` enthält in GDT 2.1: Patientennummer / Patientenkennung. Format: Text, höchstens 10 Zeichen. Pflicht in jeder Satzart. Feldkennung 3101 Feld `3101` enthält in GDT 2.1: Name des Patienten. Format: Text, höchstens 28 Zeichen. Pflicht in Satzarten `6301` und `6302`. Feldkennung 3102 Feld `3102` enthält in GDT 2.1: Vorname des Patienten. Format: Text, höchstens 28 Zeichen. Pflicht in Satzarten `6301` und `6302`. Feldkennung 3103 Feld `3103` enthält in GDT 2.1: Geburtsdatum des Patienten. Format: Datum im Format TTMMJJJJ, genau 8 Zeichen. Pflicht in Satzarten `6301` und `6302`. Feldkennung 3110 Feld `3110` enthält in GDT 2.1: Geschlecht des Patienten (1 = männlich, 2 = weiblich). Format: Ziffern, genau 1 Zeichen. Optional. Feldkennung 6200 Feld `6200` enthält in GDT 2.1: Tag der Erhebung von Behandlungsdaten. Format: Datum im Format TTMMJJJJ, genau 8 Zeichen. Optional. Feldkennung 6201 Feld `6201` enthält in GDT 2.1: Uhrzeit der Erhebung von Behandlungsdaten. Format: Uhrzeit im Format HHMMSS, genau 6 Zeichen. Optional. Feldkennung 6220 Feld `6220` enthält in GDT 2.1: Befund. Format: Text, höchstens 60 Zeichen. Optional. Feldkennung 8000 Feld `8000` enthält in GDT 2.1: Satzidentifikation (Satzart). Format: Text, genau 4 Zeichen. Pflicht in jeder Satzart. Feldkennung 8100 Feld `8100` enthält in GDT 2.1: Satzlänge in Byte. Format: Ziffern, genau 5 Zeichen. Pflicht in jeder Satzart. Feldkennung 8315 Feld `8315` enthält in GDT 2.1: GDT-ID des Empfängers. Format: Text, genau 8 Zeichen. Optional. Feldkennung 8316 Feld `8316` enthält in GDT 2.1: GDT-ID des Senders. Format: Text, genau 8 Zeichen. Optional. Feldkennung 8402 Feld `8402` enthält in GDT 2.1: Geräte- und verfahrensspezifisches Kennfeld. Format: Text, höchstens 6 Zeichen. Pflicht in Satzart `6310`. Feldkennung 8410 Feld `8410` enthält in GDT 2.1: Test-Ident. Format: Text, höchstens 20 Zeichen. Optional. Feldkennung 8420 Feld `8420` enthält in GDT 2.1: Ergebnis-Wert. Format: Zahl mit Punkt als Dezimaltrennzeichen, variable Länge. Optional. Feldkennung 9206 Feld `9206` enthält in GDT 2.1: Verwendeter Zeichensatz (1 = 7 Bit, 2 = IBM CP437, 3 = ISO 8859-1 / CP1252). Format: Ziffern, genau 1 Zeichen. Optional. Feldkennung 9218 Feld `9218` enthält in GDT 2.1: Version GDT. Format: Text, genau 5 Zeichen. Pflicht in jeder Satzart.
 
 ## Satzkopf und Verwaltung
 
@@ -710,9 +752,11 @@ Quelle: https://freimoser.github.io/gdt-viewer/wissen/fehler.html
 
 Umlaute kaputt, Datei wird nicht eingelesen, Patient falsch zugeordnet? Die meisten Probleme mit der **GDT-Schnittstelle** haben wenige, gut prüfbare Ursachen. Dieser Ratgeber erklärt sie nach Symptom geordnet – mit Lösung und dem passenden Prüfschritt im GDT Viewer.
 
-*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 5. November 2026 · Grundlage: GDT-Schnittstellenbeschreibung 2.1 (QMS)*
+*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 29. November 2026 · Grundlage: GDT-Schnittstellenbeschreibung 2.1 (QMS)*
 
-## Umlaute werden falsch angezeigt
+## Warum werden Umlaute in GDT-Dateien falsch angezeigt?
+
+Umlaute werden falsch angezeigt, wenn Sender und Empfänger die GDT-Datei mit unterschiedlichen Zeichensätzen lesen. GDT 2.1 legt den Zeichensatz in Feld 9206 fest: 1 = 7 Bit, 2 = IBM CP437 (Standard, wenn das Feld fehlt), 3 = ISO 8859-1 / Windows-1252. UTF-8 ist in GDT 2.1 nicht vorgesehen. Lösung: beide Seiten auf denselben Zeichensatz einstellen, meist 9206 = 3.
 
 **Symptom:** Aus „Jäger“ wird „JÃ¤ger“, „J„ger“ oder „J�ger“.
 
@@ -728,7 +772,9 @@ Umlaute kaputt, Datei wird nicht eingelesen, Patient falsch zugeordnet? Die meis
 
 **Im Viewer prüfen:** Über der Tabelle steht, welcher Zeichensatz erkannt wurde und ob er aus Feld 9206 stammt. Stimmen dort die Umlaute, liegt das Problem beim Empfänger.
 
-## Datei wird nicht eingelesen
+## Warum liest die Praxissoftware meine GDT-Datei nicht ein?
+
+Meist stimmt das Format nicht: Die dreistellige Zeilenlänge passt nicht zur tatsächlichen Byte-Länge inklusive CR+LF, die Satzlänge in Feld 8100 ist nicht fünfstellig oder falsch, die Zeilen enden nur mit LF oder Pflichtfelder fehlen (8000, 8100, 9218, 3000). Der GDT Viewer meldet jeden dieser Fehler mit Zeilennummer.
 
 **Symptom:** Die Praxissoftware oder das Gerät ignoriert die Datei oder meldet einen Formatfehler.
 
@@ -741,7 +787,9 @@ Umlaute kaputt, Datei wird nicht eingelesen, Patient falsch zugeordnet? Die meis
 
 **Im Viewer prüfen:** Die Prüfung meldet jede Zeile mit falscher Länge, eine abweichende Satzlänge, fehlende Pflichtfelder und falsche Zeilenenden – mit Zeilennummer.
 
-## Datei wird nicht gefunden oder überschrieben
+## Warum wird die GDT-Datei nicht gefunden oder überschrieben?
+
+GDT tauscht Dateien über einen gemeinsamen Ordner aus. Wird die Datei nicht gefunden, stimmen meist Ordner, Empfänger-/Senderkürzel im Dateinamen oder die Endung (.GDT oder hochzählend ab .001) auf beiden Seiten nicht überein. Überschrieben wird sie, wenn der Sender eine noch ungelesene .GDT-Datei ersetzt – hochzählende Endungen verhindern das.
 
 **Ursache:** GDT tauscht Dateien über einen Ordner aus, den beide Seiten kennen. Der Dateiname setzt sich laut Spezifikation aus höchstens vier Zeichen für den Empfänger und vier für den Sender zusammen, dazu entweder die feste Endung `.GDT` (z. B. `EDV1EKG1.GDT`) oder eine hochzählende Nummer ab `.001`.
 
@@ -752,25 +800,29 @@ Umlaute kaputt, Datei wird nicht eingelesen, Patient falsch zugeordnet? Die meis
 
 Mehr zum Ablauf: [Typischer Ablauf der GDT-Anbindung](https://freimoser.github.io/gdt-viewer/wissen/anbindung.html#ablauf).
 
-## Patient wird falsch oder gar nicht zugeordnet
+## Warum wird der Patient falsch oder gar nicht zugeordnet?
+
+Die Zuordnung hängt an der Patientennummer in Feld 3000 (Pflicht, höchstens 10 Zeichen). Sendet ein Gerät dort den Wert 0, weil es die Nummer nicht kennt, muss die Praxissoftware selbst zuordnen. Weitere Ursachen sind gleiche GDT-IDs (8315/8316) bei zwei Geräten und ein Geburtsdatum in 3103, das nicht im Format TTMMJJJJ steht.
 
 - **Patientennummer:** Feld `3000` ist in jeder Satzart Pflicht und höchstens 10 Zeichen lang. Kann ein Gerät sie nicht übermitteln, sendet es laut Spezifikation den Wert `0` – dann muss die Praxissoftware selbst zuordnen.
 - **GDT-IDs:** Empfänger (`8315`) und Sender (`8316`) werden über achtstellige GDT-IDs erkannt. Stehen zwei gleiche Geräte im selben Raum, brauchen sie unterschiedliche IDs.
 - **Geburtsdatum:** `3103` im Format TTMMJJJJ. Ein vertauschtes Format führt zu Abweichungen beim Abgleich mit den Stammdaten.
 
-## Datum oder Uhrzeit sind falsch
+## Welches Datums- und Uhrzeitformat verlangt GDT?
 
-Datumsfelder (`3103`, `6200`, `8432`) haben in GDT 2.1 das Format `TTMMJJJJ`, Uhrzeiten (`6201`, `8439`) das Format `HHMMSS` mit sechs Stellen. Ein ISO-Datum wie `2026-11-04` oder eine vierstellige Uhrzeit wie `0930` sind nicht zulässig; richtig sind `04112026` und `093000`.
+GDT 2.1 schreibt Datumsangaben achtstellig als TTMMJJJJ und Uhrzeiten sechsstellig als HHMMSS. Der 4. November 2026 ist also 04112026, 9:30 Uhr ist 093000. ISO-Daten wie 2026-11-04 oder vierstellige Uhrzeiten wie 0930 sind unzulässig und führen zu falschen Werten oder Importfehlern, etwa in den Feldern 3103, 6200 und 6201.
 
-## Messwerte fehlen oder sind falsch
+## Warum fehlen Messwerte oder sind sie falsch?
+
+Messwerte gehen meist durch drei Fehler verloren: Zahlen mit Komma statt Punkt in Feld 8420, Werte ohne vorangestellten Test-Ident 8410 (dem Bezeichnung 8411, Wert 8420 und Einheit 8421 folgen) oder eine Satzart 6310 ohne das Pflichtfeld 8402, das die Art der Untersuchung angibt, zum Beispiel EKG01 oder BDM01.
 
 - **Komma statt Punkt:** Zahlenfelder wie `8420` verwenden einen Punkt (`37.2`). Mit Komma lesen viele Programme den Wert nicht.
 - **Fehlende Gruppierung:** Jeder Messwert beginnt mit einem Test-Ident `8410`; Bezeichnung (`8411`), Wert (`8420`) und Einheit (`8421`) folgen darauf.
 - **Fehlendes Kennfeld:** In Satzart `6310` ist `8402` Pflicht – es beschreibt die Art der Untersuchung, z. B. `EKG01` oder `BDM01`.
 
-## Texte werden abgeschnitten
+## Warum werden Texte in GDT-Dateien abgeschnitten?
 
-Die meisten Textfelder sind auf 60 Zeichen begrenzt, Name und Vorname auf 28. Längere Befunde werden auf mehrere Zeilen desselben Feldes verteilt. Für formatierte Ergebnistabellen gibt Feld `6226` an, wie viele Zeilen `6228` folgen.
+GDT 2.1 begrenzt die meisten Textfelder auf 60 Zeichen, Name und Vorname (3101, 3102) auf 28 Zeichen. Längere Inhalte werden nicht umgebrochen, sondern abgeschnitten, wenn sie nicht auf mehrere Zeilen desselben Feldes verteilt werden. Für formatierte Ergebnistabellen gibt Feld 6226 an, wie viele Zeilen 6228 folgen.
 
 ## Checkliste zur Fehlersuche
 
@@ -868,7 +920,9 @@ Der **GDT Viewer** ist ein kostenloses, browserbasiertes Werkzeug zum **Lesen un
 
 *Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 29. November 2026 · Open Source · MIT-Lizenz*
 
-## Nutzen auf einen Blick
+## Wofür braucht man einen GDT Viewer?
+
+Ein GDT Viewer macht GDT-Dateien lesbar: Statt roher Zeilen wie `0193101Mustermann` zeigt er Feldkennung, Bedeutung und Inhalt jeder Zeile. Das hilft beim Debuggen einer Geräteanbindung, beim Prüfen von Exporten gegen die Spezifikation, beim Erzeugen fiktiver Testdateien und bei der Schulung von Praxis-IT-Teams – ohne Installation, lokal im Browser.
 
 | Ziel | Wie das Tool hilft |
 |---|---|

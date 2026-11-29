@@ -76,7 +76,7 @@
         "height": 630
       },
       "datePublished": "2026-11-05",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-11-29",
       "about": {
         "@type": "Thing",
         "name": "Gerätedatentransfer",
@@ -133,7 +133,7 @@
       "inLanguage": "de-DE",
       "image": "https://freimoser.github.io/gdt-viewer/og-image.png",
       "datePublished": "2026-11-05",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-11-29",
       "author": {
         "@id": "https://freimoser.github.io/gdt-viewer/#author"
       },
@@ -172,7 +172,7 @@
 }
   </script>
   <!-- seo-ld:end -->
-  <link rel="stylesheet" href="../styles.css?v=c0538b08" />
+  <link rel="stylesheet" href="../styles.css?v=789b0029" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
@@ -184,23 +184,67 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Warum werden Umlaute in einer GDT-Datei falsch angezeigt?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Sender und Empfänger verwenden unterschiedliche Zeichensätze. GDT 2.1 legt den Zeichensatz in Feld 9206 fest: 1 = 7 Bit, 2 = IBM CP437 (Standard), 3 = ISO 8859-1 / Windows-1252. Beide Seiten müssen denselben Zeichensatz verwenden und ihn in 9206 angeben." }
+        "name": "Warum werden Umlaute in GDT-Dateien falsch angezeigt?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Umlaute werden falsch angezeigt, wenn Sender und Empfänger die GDT-Datei mit unterschiedlichen Zeichensätzen lesen. GDT 2.1 legt den Zeichensatz in Feld 9206 fest: 1 = 7 Bit, 2 = IBM CP437 (Standard, wenn das Feld fehlt), 3 = ISO 8859-1 / Windows-1252. UTF-8 ist in GDT 2.1 nicht vorgesehen. Lösung: beide Seiten auf denselben Zeichensatz einstellen, meist 9206 = 3."
+        }
       },
       {
         "@type": "Question",
-        "name": "Warum liest die Praxissoftware eine GDT-Datei nicht ein?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Häufige Ursachen sind falsche Zeilen- oder Satzlängen, Zeilenenden ohne CR+LF, ein falscher Dateiname oder Ordner sowie fehlende Pflichtfelder wie 8000, 8100, 9218 und 3000. Der GDT Viewer prüft diese Punkte automatisch." }
+        "name": "Warum liest die Praxissoftware meine GDT-Datei nicht ein?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Meist stimmt das Format nicht: Die dreistellige Zeilenlänge passt nicht zur tatsächlichen Byte-Länge inklusive CR+LF, die Satzlänge in Feld 8100 ist nicht fünfstellig oder falsch, die Zeilen enden nur mit LF oder Pflichtfelder fehlen (8000, 8100, 9218, 3000). Der GDT Viewer meldet jeden dieser Fehler mit Zeilennummer."
+        }
       },
       {
         "@type": "Question",
         "name": "Wie berechnet man die Zeilenlänge einer GDT-Zeile?",
-        "acceptedAnswer": { "@type": "Answer", "text": "3 Ziffern Längenangabe + 4 Ziffern Feldkennung + Anzahl Bytes des Inhalts + 2 Bytes für CR+LF. Für 0193101Mustermann ergibt das 3 + 4 + 10 + 2 = 19." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "3 Ziffern Längenangabe + 4 Ziffern Feldkennung + Anzahl Bytes des Inhalts + 2 Bytes für CR+LF. Für 0193101Mustermann ergibt das 3 + 4 + 10 + 2 = 19."
+        }
       },
       {
         "@type": "Question",
-        "name": "Was passiert, wenn ein Gerät keine Patientennummer übermittelt?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Laut GDT 2.1 sendet das Gerät in Feld 3000 dann den Wert 0. Die Praxissoftware muss die Daten selbst dem richtigen Patienten zuordnen – das ist eine häufige Quelle für Fehlzuordnungen." }
+        "name": "Warum wird die GDT-Datei nicht gefunden oder überschrieben?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GDT tauscht Dateien über einen gemeinsamen Ordner aus. Wird die Datei nicht gefunden, stimmen meist Ordner, Empfänger-/Senderkürzel im Dateinamen oder die Endung (.GDT oder hochzählend ab .001) auf beiden Seiten nicht überein. Überschrieben wird sie, wenn der Sender eine noch ungelesene .GDT-Datei ersetzt – hochzählende Endungen verhindern das."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Warum wird der Patient falsch oder gar nicht zugeordnet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Zuordnung hängt an der Patientennummer in Feld 3000 (Pflicht, höchstens 10 Zeichen). Sendet ein Gerät dort den Wert 0, weil es die Nummer nicht kennt, muss die Praxissoftware selbst zuordnen. Weitere Ursachen sind gleiche GDT-IDs (8315/8316) bei zwei Geräten und ein Geburtsdatum in 3103, das nicht im Format TTMMJJJJ steht."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Welches Datums- und Uhrzeitformat verlangt GDT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GDT 2.1 schreibt Datumsangaben achtstellig als TTMMJJJJ und Uhrzeiten sechsstellig als HHMMSS. Der 4. November 2026 ist also 04112026, 9:30 Uhr ist 093000. ISO-Daten wie 2026-11-04 oder vierstellige Uhrzeiten wie 0930 sind unzulässig und führen zu falschen Werten oder Importfehlern, etwa in den Feldern 3103, 6200 und 6201."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Warum fehlen Messwerte oder sind sie falsch?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Messwerte gehen meist durch drei Fehler verloren: Zahlen mit Komma statt Punkt in Feld 8420, Werte ohne vorangestellten Test-Ident 8410 (dem Bezeichnung 8411, Wert 8420 und Einheit 8421 folgen) oder eine Satzart 6310 ohne das Pflichtfeld 8402, das die Art der Untersuchung angibt, zum Beispiel EKG01 oder BDM01."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Warum werden Texte in GDT-Dateien abgeschnitten?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GDT 2.1 begrenzt die meisten Textfelder auf 60 Zeichen, Name und Vorname (3101, 3102) auf 28 Zeichen. Längere Inhalte werden nicht umgebrochen, sondern abgeschnitten, wenn sie nicht auf mehrere Zeilen desselben Feldes verteilt werden. Für formatierte Ergebnistabellen gibt Feld 6226 an, wie viele Zeilen 6228 folgen."
+        }
       }
     ]
   }
@@ -255,25 +299,26 @@
         <strong>GDT-Schnittstelle</strong> haben wenige, gut prüfbare Ursachen. Dieser Ratgeber erklärt sie
         nach Symptom geordnet – mit Lösung und dem passenden Prüfschritt im GDT Viewer.
       </p>
-      <p class="meta-line">Von <a href="https://freimoser.de/impressum/" rel="author">S. Thomas Freimoser</a> · Aktualisiert: 5. November 2026 · Grundlage: GDT-Schnittstellenbeschreibung 2.1 (QMS)</p>
+      <p class="meta-line">Von <a href="https://freimoser.de/impressum/" rel="author">S. Thomas Freimoser</a> · Aktualisiert: 29. November 2026 · Grundlage: GDT-Schnittstellenbeschreibung 2.1 (QMS)</p>
     </header>
 
     <nav class="toc" aria-label="Inhaltsverzeichnis">
       <p class="toc-title">Inhalt</p>
       <ol>
-        <li><a href="#umlaute">Umlaute werden falsch angezeigt</a></li>
-        <li><a href="#nicht-eingelesen">Datei wird nicht eingelesen</a></li>
-        <li><a href="#dateiname">Datei wird nicht gefunden oder überschrieben</a></li>
-        <li><a href="#zuordnung">Patient wird falsch oder gar nicht zugeordnet</a></li>
-        <li><a href="#datum">Datum oder Uhrzeit sind falsch</a></li>
-        <li><a href="#messwerte">Messwerte fehlen oder sind falsch</a></li>
-        <li><a href="#abgeschnitten">Texte werden abgeschnitten</a></li>
+        <li><a href="#umlaute">Warum werden Umlaute in GDT-Dateien falsch angezeigt?</a></li>
+        <li><a href="#nicht-eingelesen">Warum liest die Praxissoftware meine GDT-Datei nicht ein?</a></li>
+        <li><a href="#dateiname">Warum wird die GDT-Datei nicht gefunden oder überschrieben?</a></li>
+        <li><a href="#zuordnung">Warum wird der Patient falsch oder gar nicht zugeordnet?</a></li>
+        <li><a href="#datum">Welches Datums- und Uhrzeitformat verlangt GDT?</a></li>
+        <li><a href="#messwerte">Warum fehlen Messwerte oder sind sie falsch?</a></li>
+        <li><a href="#abgeschnitten">Warum werden Texte in GDT-Dateien abgeschnitten?</a></li>
         <li><a href="#checkliste">Checkliste zur Fehlersuche</a></li>
       </ol>
     </nav>
 
     <article class="prose">
-      <h2 id="umlaute">Umlaute werden falsch angezeigt</h2>
+      <h2 id="umlaute">Warum werden Umlaute in GDT-Dateien falsch angezeigt?</h2>
+        <p class="answer">Umlaute werden falsch angezeigt, wenn Sender und Empfänger die GDT-Datei mit unterschiedlichen Zeichensätzen lesen. GDT 2.1 legt den Zeichensatz in Feld 9206 fest: 1 = 7 Bit, 2 = IBM CP437 (Standard, wenn das Feld fehlt), 3 = ISO 8859-1 / Windows-1252. UTF-8 ist in GDT 2.1 nicht vorgesehen. Lösung: beide Seiten auf denselben Zeichensatz einstellen, meist 9206 = 3.</p>
       <p><strong>Symptom:</strong> Aus „Jäger“ wird „JÃ¤ger“, „J„ger“ oder „J�ger“.</p>
       <p>
         <strong>Ursache:</strong> Sender und Empfänger lesen die Datei mit unterschiedlichen Zeichensätzen.
@@ -298,7 +343,8 @@
         Feld 9206 stammt. Stimmen dort die Umlaute, liegt das Problem beim Empfänger.
       </p>
 
-      <h2 id="nicht-eingelesen">Datei wird nicht eingelesen</h2>
+      <h2 id="nicht-eingelesen">Warum liest die Praxissoftware meine GDT-Datei nicht ein?</h2>
+        <p class="answer">Meist stimmt das Format nicht: Die dreistellige Zeilenlänge passt nicht zur tatsächlichen Byte-Länge inklusive CR+LF, die Satzlänge in Feld 8100 ist nicht fünfstellig oder falsch, die Zeilen enden nur mit LF oder Pflichtfelder fehlen (8000, 8100, 9218, 3000). Der GDT Viewer meldet jeden dieser Fehler mit Zeilennummer.</p>
       <p><strong>Symptom:</strong> Die Praxissoftware oder das Gerät ignoriert die Datei oder meldet einen Formatfehler.</p>
       <p><strong>Häufige Ursachen:</strong></p>
       <ul>
@@ -323,7 +369,8 @@
         Satzlänge, fehlende Pflichtfelder und falsche Zeilenenden – mit Zeilennummer.
       </p>
 
-      <h2 id="dateiname">Datei wird nicht gefunden oder überschrieben</h2>
+      <h2 id="dateiname">Warum wird die GDT-Datei nicht gefunden oder überschrieben?</h2>
+        <p class="answer">GDT tauscht Dateien über einen gemeinsamen Ordner aus. Wird die Datei nicht gefunden, stimmen meist Ordner, Empfänger-/Senderkürzel im Dateinamen oder die Endung (.GDT oder hochzählend ab .001) auf beiden Seiten nicht überein. Überschrieben wird sie, wenn der Sender eine noch ungelesene .GDT-Datei ersetzt – hochzählende Endungen verhindern das.</p>
       <p>
         <strong>Ursache:</strong> GDT tauscht Dateien über einen Ordner aus, den beide Seiten kennen. Der Dateiname
         setzt sich laut Spezifikation aus höchstens vier Zeichen für den Empfänger und vier für den Sender zusammen,
@@ -338,7 +385,8 @@
       </ul>
       <p>Mehr zum Ablauf: <a href="anbindung.html#ablauf">Typischer Ablauf der GDT-Anbindung</a>.</p>
 
-      <h2 id="zuordnung">Patient wird falsch oder gar nicht zugeordnet</h2>
+      <h2 id="zuordnung">Warum wird der Patient falsch oder gar nicht zugeordnet?</h2>
+        <p class="answer">Die Zuordnung hängt an der Patientennummer in Feld 3000 (Pflicht, höchstens 10 Zeichen). Sendet ein Gerät dort den Wert 0, weil es die Nummer nicht kennt, muss die Praxissoftware selbst zuordnen. Weitere Ursachen sind gleiche GDT-IDs (8315/8316) bei zwei Geräten und ein Geburtsdatum in 3103, das nicht im Format TTMMJJJJ steht.</p>
       <ul>
         <li>
           <strong>Patientennummer:</strong> Feld <code>3000</code> ist in jeder Satzart Pflicht und höchstens 10
@@ -355,27 +403,19 @@
         </li>
       </ul>
 
-      <h2 id="datum">Datum oder Uhrzeit sind falsch</h2>
-      <p>
-        Datumsfelder (<code>3103</code>, <code>6200</code>, <code>8432</code>) haben in GDT 2.1 das Format
-        <code>TTMMJJJJ</code>, Uhrzeiten (<code>6201</code>, <code>8439</code>) das Format <code>HHMMSS</code>
-        mit sechs Stellen. Ein ISO-Datum wie <code>2026-11-04</code> oder eine vierstellige Uhrzeit wie
-        <code>0930</code> sind nicht zulässig; richtig sind <code>04112026</code> und <code>093000</code>.
-      </p>
+      <h2 id="datum">Welches Datums- und Uhrzeitformat verlangt GDT?</h2>
+        <p class="answer">GDT 2.1 schreibt Datumsangaben achtstellig als TTMMJJJJ und Uhrzeiten sechsstellig als HHMMSS. Der 4. November 2026 ist also 04112026, 9:30 Uhr ist 093000. ISO-Daten wie 2026-11-04 oder vierstellige Uhrzeiten wie 0930 sind unzulässig und führen zu falschen Werten oder Importfehlern, etwa in den Feldern 3103, 6200 und 6201.</p>
 
-      <h2 id="messwerte">Messwerte fehlen oder sind falsch</h2>
+      <h2 id="messwerte">Warum fehlen Messwerte oder sind sie falsch?</h2>
+        <p class="answer">Messwerte gehen meist durch drei Fehler verloren: Zahlen mit Komma statt Punkt in Feld 8420, Werte ohne vorangestellten Test-Ident 8410 (dem Bezeichnung 8411, Wert 8420 und Einheit 8421 folgen) oder eine Satzart 6310 ohne das Pflichtfeld 8402, das die Art der Untersuchung angibt, zum Beispiel EKG01 oder BDM01.</p>
       <ul>
         <li><strong>Komma statt Punkt:</strong> Zahlenfelder wie <code>8420</code> verwenden einen Punkt (<code>37.2</code>). Mit Komma lesen viele Programme den Wert nicht.</li>
         <li><strong>Fehlende Gruppierung:</strong> Jeder Messwert beginnt mit einem Test-Ident <code>8410</code>; Bezeichnung (<code>8411</code>), Wert (<code>8420</code>) und Einheit (<code>8421</code>) folgen darauf.</li>
         <li><strong>Fehlendes Kennfeld:</strong> In Satzart <code>6310</code> ist <code>8402</code> Pflicht – es beschreibt die Art der Untersuchung, z. B. <code>EKG01</code> oder <code>BDM01</code>.</li>
       </ul>
 
-      <h2 id="abgeschnitten">Texte werden abgeschnitten</h2>
-      <p>
-        Die meisten Textfelder sind auf 60 Zeichen begrenzt, Name und Vorname auf 28. Längere Befunde werden auf
-        mehrere Zeilen desselben Feldes verteilt. Für formatierte Ergebnistabellen gibt Feld <code>6226</code> an,
-        wie viele Zeilen <code>6228</code> folgen.
-      </p>
+      <h2 id="abgeschnitten">Warum werden Texte in GDT-Dateien abgeschnitten?</h2>
+        <p class="answer">GDT 2.1 begrenzt die meisten Textfelder auf 60 Zeichen, Name und Vorname (3101, 3102) auf 28 Zeichen. Längere Inhalte werden nicht umgebrochen, sondern abgeschnitten, wenn sie nicht auf mehrere Zeilen desselben Feldes verteilt werden. Für formatierte Ergebnistabellen gibt Feld 6226 an, wie viele Zeilen 6228 folgen.</p>
 
       <h2 id="checkliste">Checkliste zur Fehlersuche</h2>
       <ol>

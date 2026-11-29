@@ -172,7 +172,7 @@
 }
   </script>
   <!-- seo-ld:end -->
-  <link rel="stylesheet" href="../styles.css?v=c0538b08" />
+  <link rel="stylesheet" href="../styles.css?v=789b0029" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
@@ -248,8 +248,8 @@
     <nav class="toc" aria-label="Inhaltsverzeichnis">
       <p class="toc-title">Inhalt</p>
       <ol>
-        <li><a href="#prinzip">Grundprinzip</a></li>
-        <li><a href="#ablauf">Typischer Ablauf</a></li>
+        <li><a href="#prinzip">Wie funktioniert eine GDT-Anbindung?</a></li>
+        <li><a href="#ablauf">Ablauf des Datenaustauschs</a></li>
         <li><a href="#konfiguration">Was konfiguriert wird</a></li>
         <li><a href="#checkliste">Checkliste</a></li>
         <li><a href="#fehler">Häufige Fehler</a></li>
@@ -257,7 +257,8 @@
     </nav>
 
     <article class="prose">
-      <h2 id="prinzip">Grundprinzip der GDT-Schnittstelle</h2>
+      <h2 id="prinzip">Wie funktioniert eine GDT-Anbindung?</h2>
+      <p class="answer">Eine GDT-Anbindung verbindet Praxissoftware (PVS) und Medizingerät über Dateien statt über eine Netzwerk-API. Beide Programme kennen einen gemeinsamen Übergabeordner: Die Praxissoftware schreibt dort eine GDT-Datei mit den Patientendaten und startet meist das Geräteprogramm; das Gerät schreibt nach der Untersuchung eine Ergebnisdatei zurück, die die Praxissoftware einliest.</p>
       <p>
         Im Gegensatz zu vielen Cloud-APIs ist GDT in der Praxis meist
         <strong>ordnerbasiert</strong>: Beide Systeme kennen dieselben Pfade
@@ -273,7 +274,8 @@
         </p>
       </div>
 
-      <h2 id="ablauf">Typischer Ablauf (Anforderung → Ergebnis)</h2>
+      <h2 id="ablauf">Wie läuft ein GDT-Datenaustausch ab?</h2>
+      <p class="answer">Ein GDT-Datenaustausch läuft in fünf Schritten: Patient in der Praxissoftware auswählen, Anforderungsdatei schreiben (meist Satzart <code>6302</code> mit Patientennummer, Name und Geburtsdatum), Geräteprogramm starten, Untersuchung durchführen und Ergebnisdatei schreiben (Satzart <code>6310</code> mit Kennfeld <code>8402</code>), dann das Ergebnis importieren und über die Patientennummer in Feld <code>3000</code> zuordnen.</p>
       <ol>
         <li>
           <strong>Patient im PVS auswählen</strong> und externes Modul / Gerät aufrufen.

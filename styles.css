@@ -1578,3 +1578,21 @@ kbd {
     margin: 0 0 0 0.35rem;
   }
 }
+
+/* Self-contained short answer directly under a question heading (citable passage) */
+.prose .answer {
+  margin: 0.4rem 0 1rem;
+  padding: 0.15rem 0 0.15rem 0.9rem;
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  font-size: 1.02rem;
+}
+
+.prose .field-answers dt {
+  margin-top: 0.9rem;
+  font-weight: 700;
+}
+
+.prose .field-answers dd {
+  margin: 0.2rem 0 0;
+}
