@@ -28,7 +28,7 @@ Geprüft werden Zeilen- und Satzlängen, Pflichtfelder, Feldlängen, Datums- und
 
 - Unterstützt typische GDT 2.x-Zeilen: `Länge (3) + Feld-ID (4) + Inhalt`
 - Generator: GDT **2.1** und **3.0/3.1** · [Satzarten](https://freimoser.github.io/gdt-viewer/wissen/was-ist-gdt.html#satzarten) `6301`, `6302`, `6310`
-- [3.x](https://freimoser.github.io/gdt-viewer/wissen/was-ist-gdt.html#versionen): Satzlänge Feld `8004`, Version `03.00`/`03.10`, optional `3618`/`3619`, Datum `6200` als YYYYMMDD
+- [3.x](https://freimoser.github.io/gdt-viewer/wissen/was-ist-gdt.html#versionen): Satzlänge Feld `8004`, Version `03.00`/`03.10`, optional `3618`/`3619`, Datum `6200` teils als JJJJMMTT
 - Die Datei bleibt in Ihrem Browser – es gibt keinen Server-Upload ([technische Erklärung](https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html))
 - Zum Testen nur fiktive Daten verwenden – keine echten Patientendaten ([rechtliche Hinweise](https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html#keine-echtdaten))
 
@@ -106,17 +106,21 @@ GDT ist kein Netzwerkprotokoll wie HL7 FHIR über HTTP, sondern in der Regel ein
 
 Quelle: https://freimoser.github.io/gdt-viewer/wissen/was-ist-gdt.html
 
-# Was ist GDT? Gerätedatentransfer erklärt
+# Was ist die GDT-Schnittstelle? Gerätedatentransfer erklärt
 
 **GDT** steht für **Gerätedatentransfer** – die in Deutschland gängige Schnittstelle, mit der Praxissoftware und medizinische Geräte strukturierte Textdaten austauschen. Diese Seite erklärt Definition, Dateiaufbau, wichtige Felder und die Unterschiede zwischen GDT 2.1 und GDT 3.0/3.1.
 
-*Aktualisiert: 5. November 2026 · Lesedauer ca. 8 Min.*
+*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 29. November 2026 · Lesedauer ca. 8 Min.*
 
 ## Definition: Was ist Gerätedatentransfer (GDT)?
 
 **Gerätedatentransfer (GDT)** ist ein standardisiertes, vor allem im deutschsprachigen Praxisumfeld genutztes **Austauschformat** für Stammdaten, Untersuchungsanforderungen und Messergebnisse. Typischerweise schreibt die Praxissoftware eine Datei (z. B. `.gdt`) in ein Übergabe-Verzeichnis; das Gerät oder die Zusatzsoftware liest sie, und liefert Ergebnisse in einer Antwort-Datei zurück.
 
-GDT ist **zeilenbasiert und lesbar als Text**. Es basiert auf dem XDT-Prinzip (ähnliche Struktur wie bei LDT/BDT): jedes Feld hat Länge, Kennung und Inhalt. Es ersetzt keine modernen API-Standards wie FHIR, ist aber in vielen deutschen Praxen und Geräteanbindungen weiterhin der Alltag.
+Die **GDT-Schnittstelle** wird vom **Qualitätsring Medizinische Software e.V. (QMS)** herausgegeben und gehört zur xDT-Familie. Der Name stand ursprünglich für „Gerätedaten-Träger“. Neben dem Datei-Austausch sieht die Spezifikation auch die serielle Schnittstelle und die direkte Programm-Programm-Kommunikation vor; in der Praxis ist der Datei-Austausch die Regel.
+
+Nicht zu verwechseln mit der GDT – Gesellschaft für Naturfotografie (früher Gesellschaft Deutscher Tierfotografen) oder der Global Descriptor Table (GDT) der x86-Prozessorarchitektur.
+
+GDT ist **zeilenbasiert und lesbar als Text**. Es basiert auf dem xDT-Prinzip (ähnliche Struktur wie bei LDT/BDT): jedes Feld hat Länge, Kennung und Inhalt. Es ersetzt keine modernen API-Standards wie FHIR, ist aber in vielen deutschen Praxen und Geräteanbindungen weiterhin der Alltag.
 
 **Merksatz**
 
@@ -135,13 +139,15 @@ Eine GDT-Datei enthält einen oder mehrere **Sätze**. Jeder Satz besteht aus Fe
 …
 ```
 
-Rechenbeispiel: In `0193101Mustermann` ist `019` die Gesamtlänge der Zeile – 3 Ziffern Längenangabe + 4 Ziffern Feldkennung (`3101` = Nachname) + 10 Zeichen Inhalt + 2 Zeichen Zeilenende (CR+LF) = 19. Die Satzlänge in Feld `8100` ist bei GDT 2.1 immer fünfstellig mit führenden Nullen, z. B. `00357`.
+Rechenbeispiel: In `0193101Mustermann` ist `019` die Gesamtlänge der Zeile – 3 Ziffern Längenangabe + 4 Ziffern Feldkennung (`3101` = Nachname) + 10 Zeichen Inhalt + 2 Zeichen Zeilenende (CR+LF) = 19. Die Satzlänge in Feld `8100` ist bei GDT 2.1 immer fünfstellig mit führenden Nullen, z. B. `00357`. Alle Felder stehen in der [Liste der GDT-Feldkennungen](https://freimoser.github.io/gdt-viewer/wissen/feldkennungen.html).
+
+Aufbau einer GDT-Zeile: Die ersten drei Ziffern zählen alle Bytes der Zeile, einschließlich CR+LF.
 
 Bedeutung einer Standardzeile (GDT mit Längenpräfix):
 
 | Teil | Länge | Bedeutung |
 |---|---|---|
-| Länge | 3 Ziffern | Gesamtlänge der Zeile inkl. dieser 3 Ziffern und des Zeilenendes (CR+LF oder LF) |
+| Länge | 3 Ziffern | Gesamtlänge der Zeile in Byte inkl. dieser 3 Ziffern und des Zeilenendes CR+LF |
 | Feldkennung | 4 Ziffern | z. B. `3101` = Nachname, `8000` = Satzart |
 | Inhalt | variabel | eigentliche Daten (Text, Zahl, Datum) |
 
@@ -173,7 +179,7 @@ Die Satzart steht im Feld `8000` und bestimmt den Zweck des Datensatzes:
 | `3110` | Geschlecht |
 | `3618` / `3619` | Mobil / E-Mail (häufig GDT 3.1) |
 | `8410` / `8420` | Testkennung / Messwert |
-| `6200` | Tag der Untersuchung (in 3.x oft JJJJMMTT) |
+| `6200` | Tag der Untersuchung (GDT 2.1: TTMMJJJJ; 3.x-Exporte teils JJJJMMTT) |
 
 ## GDT 2.1 vs. GDT 3.0 / 3.1
 
@@ -183,7 +189,7 @@ Die Satzart steht im Feld `8000` und bestimmt den Zweck des Datensatzes:
 | Satzlänge | Feld `8100` | Feld `8004` |
 | Feldlängen | oft streng begrenzt | variabler |
 | Kontaktdaten | selten / begrenzt | u. a. Mobil, E-Mail |
-| Untersuchungsdatum | `6200` als TTMMJJJJ | häufig `6200` JJJJMMTT |
+| Untersuchungsdatum | `6200` als TTMMJJJJ | teils `6200` als JJJJMMTT (herstellerabhängig) |
 
 Details zur praktischen Dateiübergabe finden Sie unter [GDT-Anbindung](https://freimoser.github.io/gdt-viewer/wissen/anbindung.html). Zum Einlesen und Testen: [Anfänger-Tutorial](https://freimoser.github.io/gdt-viewer/wissen/tutorial.html).
 
@@ -199,7 +205,37 @@ Häufig `.gdt`, manchmal auch `.txt` oder herstellerspezifische Namen im Import-
 
 ### Enthalten GDT-Dateien Patientendaten?
 
-Ja, typischerweise Name, ID, Geburtsdatum und Messwerte. Deshalb gelten Datenschutzregeln (DSGVO); Testdaten sollten fiktiv sein.
+Ja, typischerweise Name, ID, Geburtsdatum und Messwerte. Deshalb gelten Datenschutzregeln (DSGVO); Testdaten sollten fiktiv sein – [mehr dazu](https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html#keine-echtdaten).
+
+### GDT, BDT, LDT – was ist der Unterschied?
+
+Alle drei gehören zur xDT-Familie und nutzen denselben Zeilenaufbau aus Länge, Feldkennung und Inhalt. BDT (Behandlungsdatentransfer) überträgt komplette Patientendaten zwischen Praxisprogrammen, etwa beim Systemwechsel. LDT (Labordatentransfer) dient der Anforderung von Laboruntersuchungen und der Übermittlung der Ergebnisse. GDT verbindet die Praxissoftware mit Messgeräten und externen Programmen.
+
+### Welche Geräte nutzen GDT?
+
+Typisch sind EKG, Belastungs-EKG, Lungenfunktion (Spirometrie), Langzeit-Blutdruckmessung, Audiometrie und Ultraschall – also Geräte, die Patientendaten aus der Praxissoftware übernehmen und Befunde zurückliefern. Welche Untersuchung gemeint ist, steht in Feld 8402, z. B. EKG01 für ein Ruhe-EKG.
+
+### Was bedeuten GDT-IN und GDT-OUT?
+
+Damit bezeichnen viele Hersteller die beiden Richtungen des Austauschs: Die Praxissoftware schreibt eine GDT-IN-Datei mit den Patientendaten (z. B. Satzart 6302), das Gerät schreibt nach der Untersuchung eine GDT-OUT-Datei mit dem Ergebnis (Satzart 6310), die die Praxissoftware einliest.
+
+### Kann ich eine GDT-Datei im Texteditor öffnen?
+
+Ja, GDT ist reiner Text. Umlaute erscheinen aber oft falsch, wenn die Datei im Zeichensatz IBM CP437 gespeichert ist (Feld 9206 = 2), den Windows-Editoren nicht erwarten. Der GDT Viewer erkennt den Zeichensatz automatisch und erklärt zusätzlich jedes Feld.
+
+### Wer gibt den GDT-Standard heraus?
+
+Der Qualitätsring Medizinische Software e.V. (QMS). Er verabschiedet die Spezifikationen der GDT-Schnittstelle und entwickelt Standards der xDT-Familie weiter.
+
+### Funktioniert GDT auch im Krankenhaus mit HL7?
+
+Ja, über einen HL7-GDT-Konverter. Er übersetzt zwischen den GDT-Dateien des Geräts und den HL7-Nachrichten des Krankenhausinformationssystems.
+
+## Quellen
+
+- Qualitätsring Medizinische Software (QMS): GDT – Schnittstellenbeschreibung zum systemunabhängigen Datentransfer zwischen Praxis-EDV-Systemen und Meßgeräten, Version 2.1 – Grundlage für Feldtabelle, Satzarten und Regeln dieser Website
+- [Wikipedia: xDT – Abschnitt Gerätedatentransfer (GDT)](https://de.wikipedia.org/wiki/XDT#Gerätedatentransfer_(GDT))
+- [Wikidata: Qualitätsring Medizinische Software](https://www.wikidata.org/wiki/Q996140)
 
 ---
 
@@ -209,7 +245,7 @@ Quelle: https://freimoser.github.io/gdt-viewer/wissen/anbindung.html
 
 Die **GDT-Anbindung** verbindet Praxisverwaltungssystem (PVS) und medizinisches Gerät über Dateien. Hier erfahren Sie den typischen Ablauf, was konfiguriert werden muss und wo Fehler entstehen – inklusive Checkliste.
 
-*Aktualisiert: 5. November 2026 · Für Praxis-IT und Integratoren in Deutschland*
+*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 29. November 2026 · Für Praxis-IT und Integratoren in Deutschland*
 
 ## Grundprinzip der GDT-Schnittstelle
 
@@ -235,7 +271,7 @@ Varianten: reine Stammdatenübergabe (`6301`), mehrere Sätze in einer Datei, un
 |---|---|
 | Exportpfad (PVS → Gerät) | Wo die Anforderungsdatei landet |
 | Importpfad (Gerät → PVS) | Wo Ergebnisse erwartet werden |
-| Dateiname / Muster | Muss auf beiden Seiten übereinstimmen |
+| Dateiname / Muster | Laut Spezifikation höchstens 4 Zeichen Empfänger- und 4 Zeichen Sender-Kürzel, dazu `.GDT` oder eine hochzählende Endung ab `.001` (z. B. `EDV1EKG1.GDT`) – muss auf beiden Seiten übereinstimmen, [Details](https://freimoser.github.io/gdt-viewer/wissen/fehler.html#dateiname) |
 | GDT-Version 2.1 oder 3.x | Andere Feldlängen-Felder ([8100 vs. 8004](https://freimoser.github.io/gdt-viewer/wissen/was-ist-gdt.html#versionen)), optionale Felder |
 | Programmpfad + Parameter | Start des Gerätemoduls, oft mit `/load:` o. Ä. und Dateipfad |
 | Zeichensatz | Feld `9206`: 2 = IBM CP437 (Standard in GDT 2.1), 3 = ISO 8859-1 / Windows-1252 – auf beiden Seiten gleich einstellen |
@@ -264,7 +300,12 @@ Die genauen Dialoge unterscheiden sich je PVS (z. B. „Externes Modul“, „Ge
 | Parser meldet Längenfehler | Falsche 3-stellige Zeilenlänge, gemischte CRLF/LF, manuell editierte Datei |
 | Version abgelehnt | Gerät erwartet 02.10, PVS sendet 03.10 (oder umgekehrt) |
 
-Zum Debuggen eignet sich der Viewer besonders gut: Datei öffnen, Felder prüfen, mit dem Generator eine [kontrollierte Testdatei](https://freimoser.github.io/gdt-viewer/wissen/tool.html) erzeugen und den Import testen. Grundlagen der Felder: [Was ist GDT?](https://freimoser.github.io/gdt-viewer/wissen/was-ist-gdt.html)
+Zum Debuggen eignet sich der Viewer besonders gut: Datei öffnen, Felder prüfen, mit dem Generator eine [kontrollierte Testdatei](https://freimoser.github.io/gdt-viewer/wissen/tool.html) erzeugen und den Import testen. Grundlagen der Felder: [Was ist GDT?](https://freimoser.github.io/gdt-viewer/wissen/was-ist-gdt.html) · alle Felder: [Feldkennungen](https://freimoser.github.io/gdt-viewer/wissen/feldkennungen.html)
+
+## Quellen
+
+- Qualitätsring Medizinische Software (QMS): GDT-Schnittstellenbeschreibung Version 2.1 – Kapitel 2 (Dateinamen, Verzeichnis, Zeichensatz) und 3 (Satzarten)
+- [Wikipedia: xDT – Abschnitt Gerätedatentransfer (GDT)](https://de.wikipedia.org/wiki/XDT#Gerätedatentransfer_(GDT))
 
 ---
 
@@ -274,7 +315,7 @@ Quelle: https://freimoser.github.io/gdt-viewer/wissen/tutorial.html
 
 In etwa 15 Minuten verstehen Sie, wie eine **GDT-Datei** aussieht, welche Felder wichtig sind und wie Sie mit dem kostenlosen **GDT Viewer** sicher üben – ohne Installation und ohne Server-Upload.
 
-*Aktualisiert: 5. November 2026 · Niveau: Einsteiger · Voraussetzungen: Browser*
+*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 5. November 2026 · Niveau: Einsteiger · Voraussetzungen: Browser*
 
 **Datenschutz zuerst**
 
@@ -348,7 +389,7 @@ Quelle: https://freimoser.github.io/gdt-viewer/wissen/feldkennungen.html
 
 Jede Zeile einer GDT-Datei beginnt mit einer **vierstelligen Feldkennung**, die festlegt, was die Zeile enthält. Hier stehen alle Feldkennungen und Satzarten der GDT-Schnittstelle in Version 2.1 mit Bedeutung, erlaubter Länge, Format und Beispiel – direkt aus der offiziellen Schnittstellenbeschreibung.
 
-*Aktualisiert: 5. November 2026 · Quelle: GDT-Schnittstellenbeschreibung 2.1 (QMS)*
+*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 5. November 2026 · Quelle: GDT-Schnittstellenbeschreibung 2.1 (QMS)*
 
 ## So liest man eine GDT-Zeile
 
@@ -506,7 +547,7 @@ Quelle: https://freimoser.github.io/gdt-viewer/wissen/beispieldateien.html
 
 Für jede Satzart der GDT-Schnittstelle eine **normgerechte Beispieldatei** mit fiktiven Patientendaten – mit korrekten Zeilen- und Satzlängen, CR+LF und Zeichensatzangabe. Ideal zum Testen von Import, Export und eigenen Parsern. Jede Datei lässt sich herunterladen oder direkt im Viewer öffnen.
 
-*Aktualisiert: 5. November 2026 · Alle Dateien geprüft nach GDT-Schnittstellenbeschreibung 2.1*
+*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 5. November 2026 · Alle Dateien geprüft nach GDT-Schnittstellenbeschreibung 2.1*
 
 ## Übersicht
 
@@ -669,7 +710,7 @@ Quelle: https://freimoser.github.io/gdt-viewer/wissen/fehler.html
 
 Umlaute kaputt, Datei wird nicht eingelesen, Patient falsch zugeordnet? Die meisten Probleme mit der **GDT-Schnittstelle** haben wenige, gut prüfbare Ursachen. Dieser Ratgeber erklärt sie nach Symptom geordnet – mit Lösung und dem passenden Prüfschritt im GDT Viewer.
 
-*Aktualisiert: 5. November 2026 · Grundlage: GDT-Schnittstellenbeschreibung 2.1 (QMS)*
+*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 5. November 2026 · Grundlage: GDT-Schnittstellenbeschreibung 2.1 (QMS)*
 
 ## Umlaute werden falsch angezeigt
 
@@ -747,7 +788,7 @@ Quelle: https://freimoser.github.io/gdt-viewer/wissen/lokale-verarbeitung.html
 
 Der GDT Viewer liest, prüft und erzeugt Dateien **ausschließlich in Ihrem Browser**. Es gibt keinen Server, der Dateien annimmt, und der Browser ist technisch so eingestellt, dass er Daten gar nicht an andere Server senden darf. Hier steht, wie das funktioniert, wie Sie es selbst prüfen – und warum Sie zum Testen trotzdem keine echten Patientendaten verwenden sollten.
 
-*Aktualisiert: 29. November 2026 · Kein Rechtsrat – bei Fragen hilft Ihr Datenschutzbeauftragter*
+*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 29. November 2026 · Kein Rechtsrat – bei Fragen hilft Ihr Datenschutzbeauftragter*
 
 **Zum Testen nur fiktive Daten verwenden**
 
@@ -756,7 +797,7 @@ Auch wenn technisch nichts übertragen wird: Echte Patientendaten sind **Gesundh
 ## So funktioniert die lokale Verarbeitung
 
 1. **Die Website ist statisch.** Der Server (GitHub Pages) liefert nur HTML-, CSS- und JavaScript-Dateien aus. Es gibt kein Backend, keine Datenbank und keine Schnittstelle, die Dateien entgegennimmt – ein „Upload“ ist schlicht nicht vorgesehen.
-2. **Ihre Datei wird im Tab gelesen.** Wenn Sie eine Datei auswählen oder in das Feld ziehen, übergibt der Browser sie über die File-API nur an das Skript dieser Seite. Das Skript liest die Bytes in den Arbeitsspeicher des Tabs, erkennt den Zeichensatz, zerlegt die Zeilen und prüft sie – alles in [gdt-core.js](https://github.com/freimoser/gdt-viewer/blob/main/gdt-core.js?v=9eefcde3), ohne einen einzigen Netzwerkaufruf.
+2. **Ihre Datei wird im Tab gelesen.** Wenn Sie eine Datei auswählen oder in das Feld ziehen, übergibt der Browser sie über die File-API nur an das Skript dieser Seite. Das Skript liest die Bytes in den Arbeitsspeicher des Tabs, erkennt den Zeichensatz, zerlegt die Zeilen und prüft sie – alles in [gdt-core.js](https://github.com/freimoser/gdt-viewer/blob/main/gdt-core.js?v=16e67928), ohne einen einzigen Netzwerkaufruf.
 3. **Nichts wird gespeichert.** Der Viewer setzt keine Cookies und nutzt weder Local Storage noch IndexedDB. Mit „Neue Datei“, dem Neuladen oder Schließen des Tabs ist der Inhalt verschwunden.
 4. **Downloads entstehen lokal.** „Download“ und „Als .gdt speichern“ erzeugen die Datei im Browser und geben sie direkt an Ihren Rechner – sie kommt nicht vom Server.
 5. **Der Code ist offen.** Der gesamte Quelltext steht unter MIT-Lizenz auf [GitHub](https://github.com/freimoser/gdt-viewer) und kann von jedem geprüft werden.
@@ -825,7 +866,7 @@ Quelle: https://freimoser.github.io/gdt-viewer/wissen/tool.html
 
 Der **GDT Viewer** ist ein kostenloses, browserbasiertes Werkzeug zum **Lesen und Erzeugen von GDT-Dateien**. Er beschleunigt Debugging, Schulungen und Integrationstests – ohne Installation und ohne dass Dateiinhalte einen Server erreichen.
 
-*Aktualisiert: 29. November 2026 · Open Source · MIT-Lizenz*
+*Von [S. Thomas Freimoser](https://freimoser.de/impressum/) · Aktualisiert: 29. November 2026 · Open Source · MIT-Lizenz*
 
 ## Nutzen auf einen Blick
 

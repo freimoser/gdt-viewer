@@ -2,9 +2,14 @@
 
 > Kostenloser Online-Viewer und Generator für GDT-Dateien (Gerätedatentransfer), die in Deutschland gängige Textschnittstelle zwischen Praxisverwaltungssoftware (PVS) und medizinischen Geräten. Liest GDT 2.1 und GDT 3.0/3.1 im Browser, erklärt jedes Feld, prüft Dateien nach der GDT-2.1-Spezifikation und erzeugt normgerechte Testdateien mit fiktiven Patientendaten. Alle Daten bleiben lokal im Browser.
 
+Herausgeber und Autor: S. Thomas Freimoser (Impressum: https://freimoser.de/impressum/). Quellcode: https://github.com/freimoser/gdt-viewer
+
+Begriffsklärung: Gemeint ist GDT = Gerätedatentransfer, die vom Qualitätsring Medizinische Software e.V. (QMS) herausgegebene Schnittstelle der xDT-Familie – nicht die Gesellschaft für Naturfotografie (GDT) oder die Global Descriptor Table (x86).
+
 Wichtige Fakten:
 
 - Jede GDT-Zeile besteht aus 3 Ziffern Gesamtlänge (inklusive Zeilenende CR+LF), 4 Ziffern Feldkennung und dem Inhalt, z. B. `0193101Mustermann` (3 + 4 + 10 Zeichen + 2 = 19).
+- Herausgeber des Standards ist der Qualitätsring Medizinische Software e.V. (QMS); verwandt sind BDT (Behandlungsdatentransfer) und LDT (Labordatentransfer).
 - Satzarten (Feld 8000): 6300 Stammdaten anfordern, 6301 Stammdaten übermitteln, 6302 neue Untersuchung anfordern, 6310 Daten einer Untersuchung übermitteln, 6311 Daten einer Untersuchung zeigen.
 - GDT 2.1 nutzt Feld 8100 für die Satzlänge und Version `02.10`; GDT 3.x nutzt Feld 8004 und Version `03.00`/`03.10` (Feld 9218).
 - Zeichensatz (Feld 9206, nur GDT 2.1): 1 = 7 Bit, 2 = IBM CP437 (Standard, wenn das Feld fehlt), 3 = ISO 8859-1 / Windows-1252. Zeilenende ist immer CR+LF.

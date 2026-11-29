@@ -99,7 +99,7 @@ python3 tools/indexnow.py
 ```
 
 Bei inhaltlichen Änderungen einer Seite das sichtbare „Aktualisiert“-Datum **und** `modified` in `tools/site_meta.py` anpassen.
-Die Sitemap muss in der Google Search Console und den Bing Webmaster Tools eingereicht werden – `robots.txt` unter `/gdt-viewer/` wird von Crawlern nicht gelesen.
+Die Sitemap wird über die `robots.txt` am Host-Root (`freimoser.github.io`) gemeldet und ist zusätzlich in der Google Search Console eingereicht; die `robots.txt` unter `/gdt-viewer/` selbst wird von Crawlern nicht gelesen.
 
 ## Tech
 

@@ -1083,6 +1083,74 @@ kbd {
   color: var(--text);
 }
 
+/* Inline SVG diagrams on knowledge pages */
+.diagram {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.d-box rect {
+  fill: var(--bg-elevated);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.d-box text,
+.d-label text,
+.d-sum {
+  text-anchor: middle;
+  font-family: var(--mono);
+}
+
+.d-box text {
+  fill: var(--text);
+  font-size: 20px;
+}
+
+.d-accent rect {
+  stroke: var(--accent);
+}
+
+.d-accent text {
+  fill: var(--accent-hover);
+}
+
+.d-muted text {
+  fill: var(--muted);
+}
+
+.d-label text {
+  fill: var(--muted);
+  font-family: var(--font);
+  font-size: 13px;
+}
+
+.d-sum {
+  fill: var(--text);
+  font-size: 14px;
+}
+
+.diagram figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.prose .disambiguation {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.meta-line a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
 .callout {
   margin: 1.25rem 0;
   padding: 1rem 1.1rem;
@@ -1373,6 +1441,23 @@ kbd {
 
   .btn {
     min-height: 2.75rem;
+  }
+
+  .field select {
+    min-height: 2.75rem;
+  }
+
+  /* Diagram: larger labels, byte counts are in the caption and the sum line */
+  .d-label text {
+    font-size: 17px;
+  }
+
+  .d-label .d-sub {
+    display: none;
+  }
+
+  .d-sum {
+    font-size: 19px;
   }
 
   .dropzone-inner {

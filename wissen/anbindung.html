@@ -76,13 +76,16 @@
         "height": 630
       },
       "datePublished": "2026-07-20",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-11-29",
       "about": {
         "@type": "Thing",
         "name": "Gerätedatentransfer",
         "alternateName": [
           "GDT",
           "GDT-Schnittstelle"
+        ],
+        "sameAs": [
+          "https://de.wikipedia.org/wiki/XDT#Gerätedatentransfer_(GDT)"
         ]
       },
       "breadcrumb": {
@@ -114,6 +117,15 @@
       ]
     },
     {
+      "@type": "Person",
+      "@id": "https://freimoser.github.io/gdt-viewer/#author",
+      "name": "S. Thomas Freimoser",
+      "url": "https://freimoser.de/impressum/",
+      "sameAs": [
+        "https://github.com/freimoser"
+      ]
+    },
+    {
       "@type": "Article",
       "@id": "https://freimoser.github.io/gdt-viewer/wissen/anbindung.html#article",
       "headline": "GDT-Anbindung: So funktioniert der Datenaustausch",
@@ -121,13 +133,23 @@
       "inLanguage": "de-DE",
       "image": "https://freimoser.github.io/gdt-viewer/og-image.png",
       "datePublished": "2026-07-20",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-11-29",
       "author": {
-        "@id": "https://freimoser.github.io/gdt-viewer/#organization"
+        "@id": "https://freimoser.github.io/gdt-viewer/#author"
       },
       "publisher": {
         "@id": "https://freimoser.github.io/gdt-viewer/#organization"
       },
+      "mentions": [
+        {
+          "@type": "Organization",
+          "name": "Qualitätsring Medizinische Software e.V.",
+          "alternateName": "QMS",
+          "sameAs": [
+            "https://www.wikidata.org/wiki/Q996140"
+          ]
+        }
+      ],
       "mainEntityOfPage": {
         "@id": "https://freimoser.github.io/gdt-viewer/wissen/anbindung.html#webpage"
       },
@@ -140,6 +162,9 @@
         "alternateName": [
           "GDT",
           "GDT-Schnittstelle"
+        ],
+        "sameAs": [
+          "https://de.wikipedia.org/wiki/XDT#Gerätedatentransfer_(GDT)"
         ]
       }
     }
@@ -147,7 +172,7 @@
 }
   </script>
   <!-- seo-ld:end -->
-  <link rel="stylesheet" href="../styles.css?v=7e5eae42" />
+  <link rel="stylesheet" href="../styles.css?v=c0538b08" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
@@ -217,7 +242,7 @@
         medizinisches Gerät über Dateien. Hier erfahren Sie den typischen Ablauf,
         was konfiguriert werden muss und wo Fehler entstehen – inklusive Checkliste.
       </p>
-      <p class="meta-line">Aktualisiert: 5. November 2026 · Für Praxis-IT und Integratoren in Deutschland</p>
+      <p class="meta-line">Von <a href="https://freimoser.de/impressum/" rel="author">S. Thomas Freimoser</a> · Aktualisiert: 29. November 2026 · Für Praxis-IT und Integratoren in Deutschland</p>
     </header>
 
     <nav class="toc" aria-label="Inhaltsverzeichnis">
@@ -296,7 +321,7 @@
             </tr>
             <tr>
               <td>Dateiname / Muster</td>
-              <td>Muss auf beiden Seiten übereinstimmen</td>
+              <td>Laut Spezifikation höchstens 4 Zeichen Empfänger- und 4 Zeichen Sender-Kürzel, dazu <code>.GDT</code> oder eine hochzählende Endung ab <code>.001</code> (z. B. <code>EDV1EKG1.GDT</code>) – muss auf beiden Seiten übereinstimmen, <a href="fehler.html#dateiname">Details</a></td>
             </tr>
             <tr>
               <td>GDT-Version 2.1 oder 3.x</td>
@@ -372,8 +397,14 @@
         Zum Debuggen eignet sich der Viewer besonders gut: Datei öffnen, Felder prüfen,
         mit dem Generator eine <a href="tool.html">kontrollierte Testdatei</a> erzeugen und
         den Import testen. Grundlagen der Felder:
-        <a href="was-ist-gdt.html">Was ist GDT?</a>
+        <a href="was-ist-gdt.html">Was ist GDT?</a> · alle Felder: <a href="feldkennungen.html">Feldkennungen</a>
       </p>
+
+      <h2 id="quellen">Quellen</h2>
+      <ul>
+        <li>Qualitätsring Medizinische Software (QMS): GDT-Schnittstellenbeschreibung Version 2.1 – Kapitel 2 (Dateinamen, Verzeichnis, Zeichensatz) und 3 (Satzarten)</li>
+        <li><a href="https://de.wikipedia.org/wiki/XDT#Gerätedatentransfer_(GDT)">Wikipedia: xDT – Abschnitt Gerätedatentransfer (GDT)</a></li>
+      </ul>
     </article>
 
     <div class="cta-box">

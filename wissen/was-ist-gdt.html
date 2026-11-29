@@ -76,13 +76,16 @@
         "height": 630
       },
       "datePublished": "2026-07-20",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-11-29",
       "about": {
         "@type": "Thing",
         "name": "Gerätedatentransfer",
         "alternateName": [
           "GDT",
           "GDT-Schnittstelle"
+        ],
+        "sameAs": [
+          "https://de.wikipedia.org/wiki/XDT#Gerätedatentransfer_(GDT)"
         ]
       },
       "breadcrumb": {
@@ -114,20 +117,39 @@
       ]
     },
     {
+      "@type": "Person",
+      "@id": "https://freimoser.github.io/gdt-viewer/#author",
+      "name": "S. Thomas Freimoser",
+      "url": "https://freimoser.de/impressum/",
+      "sameAs": [
+        "https://github.com/freimoser"
+      ]
+    },
+    {
       "@type": "Article",
       "@id": "https://freimoser.github.io/gdt-viewer/wissen/was-ist-gdt.html#article",
-      "headline": "Was ist GDT? Gerätedatentransfer erklärt",
+      "headline": "Was ist die GDT-Schnittstelle? Gerätedatentransfer erklärt",
       "description": "Was ist GDT (Gerätedatentransfer)? Aufbau einer GDT-Datei, Feldkennungen, Satzarten 6301/6302/6310 und Unterschiede zwischen GDT 2.1 und 3.x.",
       "inLanguage": "de-DE",
       "image": "https://freimoser.github.io/gdt-viewer/og-image.png",
       "datePublished": "2026-07-20",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-11-29",
       "author": {
-        "@id": "https://freimoser.github.io/gdt-viewer/#organization"
+        "@id": "https://freimoser.github.io/gdt-viewer/#author"
       },
       "publisher": {
         "@id": "https://freimoser.github.io/gdt-viewer/#organization"
       },
+      "mentions": [
+        {
+          "@type": "Organization",
+          "name": "Qualitätsring Medizinische Software e.V.",
+          "alternateName": "QMS",
+          "sameAs": [
+            "https://www.wikidata.org/wiki/Q996140"
+          ]
+        }
+      ],
       "mainEntityOfPage": {
         "@id": "https://freimoser.github.io/gdt-viewer/wissen/was-ist-gdt.html#webpage"
       },
@@ -140,6 +162,9 @@
         "alternateName": [
           "GDT",
           "GDT-Schnittstelle"
+        ],
+        "sameAs": [
+          "https://de.wikipedia.org/wiki/XDT#Gerätedatentransfer_(GDT)"
         ]
       }
     }
@@ -147,42 +172,90 @@
 }
   </script>
   <!-- seo-ld:end -->
-  <link rel="stylesheet" href="../styles.css?v=7e5eae42" />
+  <link rel="stylesheet" href="../styles.css?v=c0538b08" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180" />
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Was ist GDT?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "GDT (Gerätedatentransfer) ist eine textbasierte, dateiorientierte Schnittstelle zum Austausch von Patienten- und Untersuchungsdaten zwischen Praxissoftware und medizinischen Geräten in Deutschland."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Wie ist eine GDT-Zeile aufgebaut?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Eine typische GDT-Zeile besteht aus drei Ziffern für die Gesamtlänge der Zeile (inkl. Zeilenende), vier Ziffern Feldkennung und dem eigentlichen Inhalt, abgeschlossen mit CR/LF oder LF."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Was ist der Unterschied zwischen GDT 2.1 und GDT 3.x?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "In GDT 2.1 steht die Satzlänge oft im Feld 8100 und die Version lautet 02.10. In GDT 3.0/3.1 wird die Satzlänge im Feld 8004 geführt, die Version ist 03.00 bzw. 03.10, Feldlängen sind variabler und es gibt erweiterte Felder wie Mobilnummer und E-Mail."
-        }
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was ist GDT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GDT (Gerätedatentransfer) ist eine vom Qualitätsring Medizinische Software (QMS) herausgegebene, textbasierte Schnittstelle der xDT-Familie zum Austausch von Patienten- und Untersuchungsdaten zwischen Praxissoftware und medizinischen Geräten in Deutschland."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie ist eine GDT-Zeile aufgebaut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eine GDT-Zeile besteht aus drei Ziffern für die Gesamtlänge der Zeile in Byte (einschließlich Zeilenende), vier Ziffern Feldkennung und dem Inhalt, abgeschlossen mit CR+LF. Beispiel: 0193101Mustermann – 3 + 4 + 10 + 2 = 19."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist der Unterschied zwischen GDT 2.1 und GDT 3.x?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In GDT 2.1 ist die Satzlänge Pflichtfeld 8100 (fünfstellig) und die Version lautet 02.10; der Zeichensatz steht in Feld 9206. In GDT 3.0/3.1 wird die Satzlänge im Feld 8004 geführt, die Version ist 03.00 bzw. 03.10, und es gibt erweiterte Felder wie Mobilnummer und E-Mail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "GDT, BDT, LDT – was ist der Unterschied?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Alle drei gehören zur xDT-Familie und nutzen denselben Zeilenaufbau aus Länge, Feldkennung und Inhalt. BDT (Behandlungsdatentransfer) überträgt komplette Patientendaten zwischen Praxisprogrammen, etwa beim Systemwechsel. LDT (Labordatentransfer) dient der Anforderung von Laboruntersuchungen und der Übermittlung der Ergebnisse. GDT verbindet die Praxissoftware mit Messgeräten und externen Programmen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Geräte nutzen GDT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typisch sind EKG, Belastungs-EKG, Lungenfunktion (Spirometrie), Langzeit-Blutdruckmessung, Audiometrie und Ultraschall – also Geräte, die Patientendaten aus der Praxissoftware übernehmen und Befunde zurückliefern. Welche Untersuchung gemeint ist, steht in Feld 8402, z. B. EKG01 für ein Ruhe-EKG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was bedeuten GDT-IN und GDT-OUT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Damit bezeichnen viele Hersteller die beiden Richtungen des Austauschs: Die Praxissoftware schreibt eine GDT-IN-Datei mit den Patientendaten (z. B. Satzart 6302), das Gerät schreibt nach der Untersuchung eine GDT-OUT-Datei mit dem Ergebnis (Satzart 6310), die die Praxissoftware einliest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich eine GDT-Datei im Texteditor öffnen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, GDT ist reiner Text. Umlaute erscheinen aber oft falsch, wenn die Datei im Zeichensatz IBM CP437 gespeichert ist (Feld 9206 = 2), den Windows-Editoren nicht erwarten. Der GDT Viewer erkennt den Zeichensatz automatisch und erklärt zusätzlich jedes Feld."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wer gibt den GDT-Standard heraus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der Qualitätsring Medizinische Software e.V. (QMS). Er verabschiedet die Spezifikationen der GDT-Schnittstelle und entwickelt Standards der xDT-Familie weiter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Funktioniert GDT auch im Krankenhaus mit HL7?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, über einen HL7-GDT-Konverter. Er übersetzt zwischen den GDT-Dateien des Geräts und den HL7-Nachrichten des Krankenhausinformationssystems."
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -228,14 +301,14 @@
         </ol>
       </nav>
       <!-- breadcrumb:end -->
-      <h1>Was ist GDT? Gerätedatentransfer erklärt</h1>
+      <h1>Was ist die GDT-Schnittstelle? Gerätedatentransfer erklärt</h1>
       <p class="lead">
         <strong>GDT</strong> steht für <strong>Gerätedatentransfer</strong> – die in Deutschland
         gängige Schnittstelle, mit der Praxissoftware und medizinische Geräte strukturierte
         Textdaten austauschen. Diese Seite erklärt Definition, Dateiaufbau, wichtige Felder und
         die Unterschiede zwischen GDT 2.1 und GDT 3.0/3.1.
       </p>
-      <p class="meta-line">Aktualisiert: 5. November 2026 · Lesedauer ca. 8 Min.</p>
+      <p class="meta-line">Von <a href="https://freimoser.de/impressum/" rel="author">S. Thomas Freimoser</a> · Aktualisiert: 29. November 2026 · Lesedauer ca. 8 Min.</p>
     </header>
 
     <nav class="toc" aria-label="Inhaltsverzeichnis">
@@ -261,8 +334,18 @@
         Antwort-Datei zurück.
       </p>
       <p>
+        Die <strong>GDT-Schnittstelle</strong> wird vom <strong>Qualitätsring Medizinische Software e.V. (QMS)</strong>
+        herausgegeben und gehört zur xDT-Familie. Der Name stand ursprünglich für „Gerätedaten-Träger“.
+        Neben dem Datei-Austausch sieht die Spezifikation auch die serielle Schnittstelle und die direkte
+        Programm-Programm-Kommunikation vor; in der Praxis ist der Datei-Austausch die Regel.
+      </p>
+      <p class="disambiguation">
+        Nicht zu verwechseln mit der GDT – Gesellschaft für Naturfotografie (früher Gesellschaft Deutscher
+        Tierfotografen) oder der Global Descriptor Table (GDT) der x86-Prozessorarchitektur.
+      </p>
+      <p>
         GDT ist <strong>zeilenbasiert und lesbar als Text</strong>. Es basiert auf dem
-        XDT-Prinzip (ähnliche Struktur wie bei LDT/BDT): jedes Feld hat Länge, Kennung und Inhalt.
+        xDT-Prinzip (ähnliche Struktur wie bei LDT/BDT): jedes Feld hat Länge, Kennung und Inhalt.
         Es ersetzt keine modernen API-Standards wie FHIR, ist aber in vielen deutschen Praxen
         und Geräteanbindungen weiterhin der Alltag.
       </p>
@@ -287,8 +370,27 @@
         Rechenbeispiel: In <code>0193101Mustermann</code> ist <code>019</code> die Gesamtlänge der Zeile –
         3 Ziffern Längenangabe + 4 Ziffern Feldkennung (<code>3101</code> = Nachname) + 10 Zeichen Inhalt
         + 2 Zeichen Zeilenende (CR+LF) = 19. Die Satzlänge in Feld <code>8100</code> ist bei GDT 2.1
-        immer fünfstellig mit führenden Nullen, z. B. <code>00357</code>.
+        immer fünfstellig mit führenden Nullen, z. B. <code>00357</code>. Alle Felder stehen in der
+        <a href="feldkennungen.html">Liste der GDT-Feldkennungen</a>.
       </p>
+      <figure class="diagram">
+        <svg viewBox="0 0 640 150" role="img" aria-labelledby="zeile-svg-title zeile-svg-desc">
+          <title id="zeile-svg-title">Aufbau der GDT-Zeile 0193101Mustermann</title>
+          <desc id="zeile-svg-desc">019 ist die Zeilenlänge, 3101 die Feldkennung für den Nachnamen, Mustermann der Inhalt, danach folgt das Zeilenende CR+LF. 3 plus 4 plus 10 plus 2 ergibt 19 Byte.</desc>
+          <g class="d-box"><rect x="10" y="20" width="80" height="50" rx="8"/><text x="50" y="52">019</text></g>
+          <g class="d-box d-accent"><rect x="100" y="20" width="100" height="50" rx="8"/><text x="150" y="52">3101</text></g>
+          <g class="d-box"><rect x="210" y="20" width="280" height="50" rx="8"/><text x="350" y="52">Mustermann</text></g>
+          <g class="d-box d-muted"><rect x="500" y="20" width="130" height="50" rx="8"/><text x="565" y="52">CR LF</text></g>
+          <g class="d-label">
+            <text x="50" y="98">Länge</text><text class="d-sub" x="50" y="118">3 Byte</text>
+            <text x="150" y="98">Feldkennung</text><text class="d-sub" x="150" y="118">4 Byte · Name</text>
+            <text x="350" y="98">Inhalt</text><text class="d-sub" x="350" y="118">10 Byte</text>
+            <text x="565" y="98">Zeilenende</text><text class="d-sub" x="565" y="118">2 Byte</text>
+          </g>
+          <text class="d-sum" x="320" y="144">3 + 4 + 10 + 2 = 19 → Längenangabe 019</text>
+        </svg>
+        <figcaption>Aufbau einer GDT-Zeile: Die ersten drei Ziffern zählen alle Bytes der Zeile, einschließlich CR+LF.</figcaption>
+      </figure>
       <p>Bedeutung einer Standardzeile (GDT mit Längenpräfix):</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle: Wie ist eine GDT-Datei aufgebaut?">
         <table>
@@ -303,7 +405,7 @@
             <tr>
               <td>Länge</td>
               <td>3 Ziffern</td>
-              <td>Gesamtlänge der Zeile inkl. dieser 3 Ziffern und des Zeilenendes (CR+LF oder LF)</td>
+              <td>Gesamtlänge der Zeile in Byte inkl. dieser 3 Ziffern und des Zeilenendes CR+LF</td>
             </tr>
             <tr>
               <td>Feldkennung</td>
@@ -378,7 +480,7 @@
             <tr><td><code>3110</code></td><td>Geschlecht</td></tr>
             <tr><td><code>3618</code> / <code>3619</code></td><td>Mobil / E-Mail (häufig GDT 3.1)</td></tr>
             <tr><td><code>8410</code> / <code>8420</code></td><td>Testkennung / Messwert</td></tr>
-            <tr><td><code>6200</code></td><td>Tag der Untersuchung (in 3.x oft JJJJMMTT)</td></tr>
+            <tr><td><code>6200</code></td><td>Tag der Untersuchung (GDT 2.1: TTMMJJJJ; 3.x-Exporte teils JJJJMMTT)</td></tr>
           </tbody>
         </table>
       </div>
@@ -417,7 +519,7 @@
             <tr>
               <td>Untersuchungsdatum</td>
               <td><code>6200</code> als TTMMJJJJ</td>
-              <td>häufig <code>6200</code> JJJJMMTT</td>
+              <td>teils <code>6200</code> als JJJJMMTT (herstellerabhängig)</td>
             </tr>
           </tbody>
         </table>
@@ -440,9 +542,40 @@
         </details>
         <details>
           <summary>Enthalten GDT-Dateien Patientendaten?</summary>
-          <p>Ja, typischerweise Name, ID, Geburtsdatum und Messwerte. Deshalb gelten Datenschutzregeln (DSGVO); Testdaten sollten fiktiv sein.</p>
+          <p>Ja, typischerweise Name, ID, Geburtsdatum und Messwerte. Deshalb gelten Datenschutzregeln (DSGVO); Testdaten sollten fiktiv sein – <a href="lokale-verarbeitung.html#keine-echtdaten">mehr dazu</a>.</p>
+        </details>
+        <details>
+          <summary>GDT, BDT, LDT – was ist der Unterschied?</summary>
+          <p>Alle drei gehören zur xDT-Familie und nutzen denselben Zeilenaufbau aus Länge, Feldkennung und Inhalt. BDT (Behandlungsdatentransfer) überträgt komplette Patientendaten zwischen Praxisprogrammen, etwa beim Systemwechsel. LDT (Labordatentransfer) dient der Anforderung von Laboruntersuchungen und der Übermittlung der Ergebnisse. GDT verbindet die Praxissoftware mit Messgeräten und externen Programmen.</p>
+        </details>
+        <details>
+          <summary>Welche Geräte nutzen GDT?</summary>
+          <p>Typisch sind EKG, Belastungs-EKG, Lungenfunktion (Spirometrie), Langzeit-Blutdruckmessung, Audiometrie und Ultraschall – also Geräte, die Patientendaten aus der Praxissoftware übernehmen und Befunde zurückliefern. Welche Untersuchung gemeint ist, steht in Feld 8402, z. B. EKG01 für ein Ruhe-EKG.</p>
+        </details>
+        <details>
+          <summary>Was bedeuten GDT-IN und GDT-OUT?</summary>
+          <p>Damit bezeichnen viele Hersteller die beiden Richtungen des Austauschs: Die Praxissoftware schreibt eine GDT-IN-Datei mit den Patientendaten (z. B. Satzart 6302), das Gerät schreibt nach der Untersuchung eine GDT-OUT-Datei mit dem Ergebnis (Satzart 6310), die die Praxissoftware einliest.</p>
+        </details>
+        <details>
+          <summary>Kann ich eine GDT-Datei im Texteditor öffnen?</summary>
+          <p>Ja, GDT ist reiner Text. Umlaute erscheinen aber oft falsch, wenn die Datei im Zeichensatz IBM CP437 gespeichert ist (Feld 9206 = 2), den Windows-Editoren nicht erwarten. Der GDT Viewer erkennt den Zeichensatz automatisch und erklärt zusätzlich jedes Feld.</p>
+        </details>
+        <details>
+          <summary>Wer gibt den GDT-Standard heraus?</summary>
+          <p>Der Qualitätsring Medizinische Software e.V. (QMS). Er verabschiedet die Spezifikationen der GDT-Schnittstelle und entwickelt Standards der xDT-Familie weiter.</p>
+        </details>
+        <details>
+          <summary>Funktioniert GDT auch im Krankenhaus mit HL7?</summary>
+          <p>Ja, über einen HL7-GDT-Konverter. Er übersetzt zwischen den GDT-Dateien des Geräts und den HL7-Nachrichten des Krankenhausinformationssystems.</p>
         </details>
       </div>
+
+      <h2 id="quellen">Quellen</h2>
+      <ul>
+        <li>Qualitätsring Medizinische Software (QMS): GDT – Schnittstellenbeschreibung zum systemunabhängigen Datentransfer zwischen Praxis-EDV-Systemen und Meßgeräten, Version 2.1 – Grundlage für Feldtabelle, Satzarten und Regeln dieser Website</li>
+        <li><a href="https://de.wikipedia.org/wiki/XDT#Gerätedatentransfer_(GDT)">Wikipedia: xDT – Abschnitt Gerätedatentransfer (GDT)</a></li>
+        <li><a href="https://www.wikidata.org/wiki/Q996140">Wikidata: Qualitätsring Medizinische Software</a></li>
+      </ul>
     </article>
 
     <div class="cta-box">
@@ -456,9 +589,9 @@
     <section class="related">
       <h2>Weiterlesen</h2>
       <div class="card-grid">
+        <a class="card-link" href="feldkennungen.html"><h3>Feldkennungen</h3><p>Alle Felder und Satzarten von GDT 2.1.</p></a>
+        <a class="card-link" href="beispieldateien.html"><h3>Beispieldateien</h3><p>Normgerechte Dateien für jede Satzart.</p></a>
         <a class="card-link" href="anbindung.html"><h3>GDT-Anbindung</h3><p>Wie Praxis und Gerät Dateien austauschen.</p></a>
-        <a class="card-link" href="tutorial.html"><h3>Tutorial</h3><p>Erste Schritte für Einsteiger.</p></a>
-        <a class="card-link" href="tool.html"><h3>Tool-Hilfe</h3><p>Wann der Viewer am meisten bringt.</p></a>
       </div>
     </section>
 

@@ -118,9 +118,9 @@ LD = {
     "index.html": {"schema": "WebPage", "published": "2026-07-18", "modified": "2026-11-29", "app": True},
     "datenschutz.html": {"schema": "WebPage", "crumb": "Datenschutz", "published": "2026-11-06", "modified": "2026-11-06"},
     "wissen/index.html": {"schema": "CollectionPage", "crumb": "Wissen", "published": "2026-07-20", "modified": "2026-11-29"},
-    "wissen/was-ist-gdt.html": {"schema": "Article", "crumb": "Was ist GDT?", "published": "2026-07-20", "modified": "2026-11-05",
-                                "headline": "Was ist GDT? Gerätedatentransfer erklärt"},
-    "wissen/anbindung.html": {"schema": "Article", "crumb": "Anbindung", "published": "2026-07-20", "modified": "2026-11-05",
+    "wissen/was-ist-gdt.html": {"schema": "Article", "crumb": "Was ist GDT?", "published": "2026-07-20", "modified": "2026-11-29",
+                                "headline": "Was ist die GDT-Schnittstelle? Gerätedatentransfer erklärt"},
+    "wissen/anbindung.html": {"schema": "Article", "crumb": "Anbindung", "published": "2026-07-20", "modified": "2026-11-29",
                               "headline": "GDT-Anbindung: So funktioniert der Datenaustausch"},
     "wissen/tutorial.html": {"schema": "Article", "crumb": "Tutorial", "published": "2026-07-20", "modified": "2026-11-05",
                              "headline": "GDT Tutorial für Anfänger"},
@@ -153,7 +153,27 @@ WEBSITE = {
     "description": "GDT Viewer und Wissensportal zum Gerätedatentransfer (GDT) für Praxissoftware und Medizintechnik in Deutschland.",
     "publisher": {"@id": ORG["@id"]},
 }
-GDT_TOPIC = {"@type": "Thing", "name": "Gerätedatentransfer", "alternateName": ["GDT", "GDT-Schnittstelle"]}
+GDT_TOPIC = {
+    "@type": "Thing",
+    "name": "Gerätedatentransfer",
+    "alternateName": ["GDT", "GDT-Schnittstelle"],
+    "sameAs": ["https://de.wikipedia.org/wiki/XDT#Gerätedatentransfer_(GDT)"],
+}
+# Author of the knowledge articles – the person named in Datenschutz and Impressum
+PERSON = {
+    "@type": "Person",
+    "@id": BASE + "#author",
+    "name": "S. Thomas Freimoser",
+    "url": "https://freimoser.de/impressum/",
+    "sameAs": ["https://github.com/freimoser"],
+}
+# Publisher of the GDT standard, linked so search engines can resolve the entity
+QMS = {
+    "@type": "Organization",
+    "name": "Qualitätsring Medizinische Software e.V.",
+    "alternateName": "QMS",
+    "sameAs": ["https://www.wikidata.org/wiki/Q996140"],
+}
 APP = {
     "@type": "WebApplication",
     "@id": BASE + "#app",
@@ -218,6 +238,7 @@ def ld_graph(rel, cfg):
             ],
         })
     if ld["schema"] == "Article":
+        graph.append(PERSON)
         graph.append({
             "@type": "Article",
             "@id": url + "#article",
@@ -227,8 +248,9 @@ def ld_graph(rel, cfg):
             "image": OG_IMAGE,
             "datePublished": ld["published"],
             "dateModified": ld["modified"],
-            "author": {"@id": ORG["@id"]},
+            "author": {"@id": PERSON["@id"]},
             "publisher": {"@id": ORG["@id"]},
+            "mentions": [QMS],
             "mainEntityOfPage": {"@id": page_id},
             "isPartOf": {"@id": WEBSITE["@id"]},
             "about": GDT_TOPIC,
