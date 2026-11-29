@@ -6,6 +6,7 @@ The key file <key>.txt in the repo root proves ownership; it must be live before
 import json
 import pathlib
 import re
+import ssl
 import urllib.request
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -28,6 +29,11 @@ req = urllib.request.Request(
     data=json.dumps(payload).encode(),
     headers={"Content-Type": "application/json; charset=utf-8"},
 )
-with urllib.request.urlopen(req, timeout=30) as res:
+# python.org builds on macOS ship without CA certificates; fall back to the system store
+context = ssl.create_default_context()
+if not context.get_ca_certs() and pathlib.Path("/etc/ssl/cert.pem").exists():
+    context = ssl.create_default_context(cafile="/etc/ssl/cert.pem")
+
+with urllib.request.urlopen(req, timeout=30, context=context) as res:
     # 200 = accepted, 202 = accepted, key validation pending
     print(f"IndexNow: HTTP {res.status} for {len(urls)} URLs")
